@@ -675,9 +675,98 @@ main > header, main > section { scroll-margin-top: 84px; }
 .tl-chart .axis { fill: var(--faint); font: 500 13px var(--body); }
 .tl-chart .grid { stroke: var(--line); stroke-width: 1; }
 .tl-chart .now { stroke: var(--ember); stroke-width: 1; stroke-dasharray: 3 4; }
+.fx-hs-wrap { position: relative; max-width: 100%; }
 .fx-hs { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
 .fx-hs::-webkit-scrollbar { display: none; }
-.fx-hint { display: none; font-size: 12px; color: var(--faint); margin-top: 8px; }
+.fx-hs-wrap::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 56px;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(17, 13, 20, 0) 0%, rgba(17, 13, 20, 0.88) 100%);
+  opacity: 0;
+  transition: opacity 220ms ease-out;
+}
+.fx-hs-wrap.has-scroll:not(.at-end)::after { opacity: 1; }
+.fx-nudge-btn {
+  display: none;
+  appearance: none;
+  position: absolute;
+  top: 10px;
+  right: 6px;
+  z-index: 3;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 106, 43, 0.58);
+  background: rgba(17, 13, 20, 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--ember-soft);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 8px 22px -6px rgba(255, 106, 43, 0.42);
+  transition: transform 180ms var(--ease-out), border-color 180ms ease-out, background-color 180ms ease-out;
+}
+.fx-hs-wrap.has-scroll .fx-nudge-btn { display: inline-flex; }
+.fx-nudge-btn:active { transform: scale(0.95); }
+.fx-nudge-btn .arr {
+  display: inline-block;
+  color: var(--ember);
+  animation: arrowNudge 1.35s ease-in-out infinite;
+}
+.fx-hs-wrap.at-end .fx-nudge-btn { right: auto; left: 6px; flex-direction: row-reverse; }
+.fx-hs-wrap.at-end .fx-nudge-btn .arr { animation-name: arrowNudgeLeft; }
+@keyframes arrowNudge {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(4px, 0, 0); }
+}
+@keyframes arrowNudgeLeft {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-4px, 0, 0); }
+}
+.fx-hint {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  font-size: 12.5px;
+  color: var(--soft);
+}
+.fx-hs-wrap.has-scroll + .fx-hint { display: flex; }
+.fx-hint-lbl { display: inline-flex; align-items: center; gap: 6px; }
+.fx-hint-lbl .arr {
+  display: inline-block;
+  color: var(--ember);
+  animation: arrowNudge 1.35s ease-in-out infinite;
+}
+.fx-track {
+  position: relative;
+  width: 84px;
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(244, 238, 232, 0.14);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.fx-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 44%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--ember), var(--rose));
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
 .job {
   display: grid;
   grid-template-columns: 190px 1fr;
@@ -1021,7 +1110,6 @@ main > header, main > section { scroll-margin-top: 84px; }
   .ghost-marquee { top: 4px; }
   .ghost-track span { font-size: 48px; }
   .fx-hs svg { min-width: 620px; }
-  .fx-hint { display: block; }
   .stat { padding: 18px 12px 18px 0; }
   .stat + .stat { padding-left: 12px; }
   .stat:nth-child(3) { padding-left: 0; }
@@ -1030,7 +1118,7 @@ main > header, main > section { scroll-margin-top: 84px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .avail i, .hero h1 .line > span, .hero-role-tag, .hero .lead, .hero-meta, .portrait img, .ghost-track { animation: none; }
+  .avail i, .hero h1 .line > span, .hero-role-tag, .hero .lead, .hero-meta, .portrait img, .ghost-track, .fx-nudge-btn .arr, .fx-hint-lbl .arr { animation: none; }
   .bar, .ring, .reveal { transition: none; transform: none; opacity: 1; stroke-dashoffset: 0; }
   #orb-canvas { display: none; }
   .orb-mode-pill { display: none; }
@@ -1200,7 +1288,9 @@ main > header, main > section { scroll-margin-top: 84px; }
         <div class="chart">
           <h4>Выручка личных запусков</h4>
           <p>Сравнение результатов по проектам и масштабирования по моей стратегии.</p>
-          <div class="fx-hs">
+          <div class="fx-hs-wrap" data-right="суммы" data-left="проекты">
+            <button type="button" class="fx-nudge-btn" aria-label="Пролистать график"><span class="lbl">суммы</span><span class="arr">→</span></button>
+            <div class="fx-hs">
             <svg viewBox="0 0 860 206" role="img" aria-label="Крипто 1,8 млн, Наставничество 900 тыс., Фитнес 480 тыс., Фитнес следующий запуск 1,5 млн">
               <g class="vlab soft" style="font-size:14px">
                 <text x="0" y="32">Крипто-эксперт (750 чел)</text>
@@ -1220,8 +1310,9 @@ main > header, main > section { scroll-margin-top: 84px; }
                 <text x="652" y="182">1,5 млн ₽</text>
               </g>
             </svg>
+            </div>
           </div>
-          <div class="fx-hint">Листайте график →</div>
+          <div class="fx-hint"><span class="fx-hint-lbl">Свайп графика <span class="arr">→</span></span><span class="fx-track"><i class="fx-thumb"></i></span></div>
           <div class="legend">
             <span><i style="background:var(--ember)"></i>личный запуск как продюсера</span>
             <span><i style="background:var(--rose)"></i>масштабирование экспертов по моей стратегии</span>
@@ -1287,7 +1378,9 @@ main > header, main > section { scroll-margin-top: 84px; }
     </div>
 
     <div class="tl-chart">
-      <div class="fx-hs">
+      <div class="fx-hs-wrap" data-right="2023–2026" data-left="2019–2022">
+        <button type="button" class="fx-nudge-btn" aria-label="Пролистать таймлайн"><span class="lbl">2023–2026</span><span class="arr">→</span></button>
+        <div class="fx-hs">
         <svg viewBox="0 0 900 236" role="img" aria-label="Таймлайн опыта с 2019 по 2026">
           <line class="grid" x1="150" y1="10" x2="150" y2="202"/><text class="axis" x="150" y="224" text-anchor="middle">2019</text>
           <line class="grid" x1="257" y1="10" x2="257" y2="202"/><text class="axis" x="257" y="224" text-anchor="middle">2020</text>
@@ -1310,8 +1403,9 @@ main > header, main > section { scroll-margin-top: 84px; }
           <text class="vlab" x="0" y="192">Дизайн и арт-дирекшн</text>
           <rect class="bar alt" x="221" y="176" width="675" height="22" rx="6" style="transition-delay:180ms"/>
         </svg>
+        </div>
       </div>
-      <div class="fx-hint">Листайте таймлайн →</div>
+      <div class="fx-hint"><span class="fx-hint-lbl">Свайп таймлайна <span class="arr">→</span></span><span class="fx-track"><i class="fx-thumb"></i></span></div>
     </div>
 
     <div class="job reveal">
@@ -1422,7 +1516,6 @@ main > header, main > section { scroll-margin-top: 84px; }
         <a href="Timur_Kopylov_CV.pdf" target="_blank" rel="noopener">Скачать PDF-резюме</a>
         <span class="fx-copy" role="button" tabindex="0" title="Нажмите, чтобы скопировать">+7 926 310-79-89</span>
         <span class="fx-copy" role="button" tabindex="0" title="Нажмите, чтобы скопировать">kopylov.timur@gmail.com</span>
-        <a href="design/">Дизайн-портфолио ↗</a>
       </div>
       <div class="foot">
         <span>Москва · Удалённо, 2026</span>
@@ -2206,6 +2299,93 @@ main > header, main > section { scroll-margin-top: 84px; }
     el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); copyText(val); } });
   });
 
+
+  /* =====================================================================
+     6b. HORIZONTAL TIMELINE / CHART SCROLL AFFORDANCE + ONE-TIME PEEK
+     ===================================================================== */
+  const hsWraps = [...document.querySelectorAll('.fx-hs-wrap')];
+  hsWraps.forEach(wrap => {
+    const scroller = wrap.querySelector('.fx-hs');
+    const btn = wrap.querySelector('.fx-nudge-btn');
+    const lbl = btn ? btn.querySelector('.lbl') : null;
+    const arr = btn ? btn.querySelector('.arr') : null;
+    const hint = wrap.nextElementSibling && wrap.nextElementSibling.classList.contains('fx-hint') ? wrap.nextElementSibling : null;
+    const thumb = hint ? hint.querySelector('.fx-thumb') : null;
+    if (!scroller) return;
+
+    const rightLbl = wrap.dataset.right || 'вправо';
+    const leftLbl = wrap.dataset.left || 'назад';
+    let userTouched = false;
+    let peeked = false;
+
+    function sync() {
+      const max = scroller.scrollWidth - scroller.clientWidth;
+      const hasScroll = max > 12;
+      wrap.classList.toggle('has-scroll', hasScroll);
+      if (!hasScroll) return;
+      const ratio = Math.min(1, Math.max(0, scroller.scrollLeft / max));
+      const atEnd = ratio > 0.72;
+      wrap.classList.toggle('at-end', atEnd);
+      if (lbl && arr) {
+        lbl.textContent = atEnd ? leftLbl : rightLbl;
+        arr.textContent = atEnd ? '←' : '→';
+      }
+      if (thumb) {
+        const trackW = thumb.parentElement ? thumb.parentElement.clientWidth : 84;
+        const thumbW = Math.max(26, Math.round(trackW * (scroller.clientWidth / scroller.scrollWidth)));
+        thumb.style.width = thumbW + 'px';
+        const travel = Math.max(0, trackW - thumbW);
+        thumb.style.transform = `translate3d(${(ratio * travel).toFixed(1)}px, 0, 0)`;
+      }
+    }
+
+    scroller.addEventListener('scroll', sync, { passive: true });
+    scroller.addEventListener('touchstart', () => { userTouched = true; }, { passive: true });
+    scroller.addEventListener('pointerdown', () => { userTouched = true; }, { passive: true });
+    addEventListener('resize', sync, { passive: true });
+    requestAnimationFrame(sync);
+
+    if (btn) {
+      btn.addEventListener('click', () => {
+        userTouched = true;
+        const max = scroller.scrollWidth - scroller.clientWidth;
+        const target = wrap.classList.contains('at-end') ? 0 : max;
+        scroller.scrollTo({ left: target, behavior: reduce ? 'auto' : 'smooth' });
+      });
+    }
+
+    // Gentle 1-time physical peek on mobile so user immediately sees it scrolls horizontally
+    if (!reduce && 'IntersectionObserver' in window) {
+      const peekIO = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (!e.isIntersecting || peeked || userTouched) return;
+          const max = scroller.scrollWidth - scroller.clientWidth;
+          if (max <= 24) return;
+          peeked = true;
+          peekIO.unobserve(wrap);
+          setTimeout(() => {
+            if (userTouched || scroller.scrollLeft > 4) return;
+            const dist = Math.min(92, max * 0.45);
+            const dur = 920;
+            const start = performance.now();
+            function step(now) {
+              if (userTouched) return;
+              const p = Math.min(1, (now - start) / dur);
+              // Smooth bell curve: ease out to peak at 0.45, ease back gently to 0
+              const k = p < 0.45
+                ? Math.sin((p / 0.45) * Math.PI * 0.5)
+                : Math.cos(((p - 0.45) / 0.55) * Math.PI * 0.5);
+              scroller.scrollLeft = dist * k;
+              if (p < 1) requestAnimationFrame(step);
+            }
+            requestAnimationFrame(step);
+          }, 380);
+        });
+      }, { threshold: 0.45 });
+      peekIO.observe(wrap);
+    }
+  });
+
   /* =====================================================================
      7. INSTANT COMMAND PALETTE (Cmd+K / Ctrl+K)
      ===================================================================== */
@@ -2224,8 +2404,7 @@ main > header, main > section { scroll-margin-top: 84px; }
     { label: 'Перейти: Навыки и образование', hint: '#sec-skills', act: () => document.getElementById('sec-skills')?.scrollIntoView({ behavior: 'smooth' }) },
     { label: 'Скопировать email (kopylov.timur@gmail.com)', hint: 'copy', act: () => copyText('kopylov.timur@gmail.com') },
     { label: 'Скопировать телефон (+7 926 310-79-89)', hint: 'copy', act: () => copyText('+7 926 310-79-89') },
-    { label: 'Переключить режим 3D WebGL-сцены', hint: 'webgl', act: () => cycleOrbMode() },
-    { label: 'Открыть дизайн-портфолио', hint: 'design/', act: () => window.open('design/', '_blank', 'noopener') }
+    { label: 'Переключить режим 3D WebGL-сцены', hint: 'webgl', act: () => cycleOrbMode() }
   ];
 
   let filtered = commands, selIdx = 0;
