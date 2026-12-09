@@ -328,11 +328,11 @@ main > header, main > section { scroll-margin-top: 84px; }
   backdrop-filter: blur(6px);
 }
 .stat {
-  padding: 24px 18px 24px 0;
+  padding: 24px 18px;
   position: relative;
   overflow: hidden;
 }
-.stat + .stat { padding-left: 18px; border-left: 1px solid var(--line); }
+.stat + .stat { border-left: 1px solid var(--line); }
 .stat b {
   display: block;
   font-family: var(--display);
@@ -346,6 +346,9 @@ main > header, main > section { scroll-margin-top: 84px; }
 }
 .stat b small { font-size: 0.44em; font-weight: 400; color: var(--soft); margin-left: 0.12em; }
 .stat p { margin: 10px 0 0; color: var(--soft); font-size: 14.5px; line-height: 1.45; max-width: 24ch; }
+
+/* Неразрывные числа и единицы: ~1 770% / $24,1 тыс. / 40+ млн ₽ никогда не рвутся */
+.num, .nw { white-space: nowrap; }
 
 /* Section headers + full-bleed seamless editorial marquee watermarks */
 .sec-host { position: relative; }
@@ -406,6 +409,9 @@ main > header, main > section { scroll-margin-top: 84px; }
   text-wrap: balance;
 }
 .section-head p { margin: 0; color: var(--soft); max-width: 40ch; font-size: 15.5px; }
+/* «Как я работаю»: заголовок заметно крупнее пунктов, пункты компактнее */
+#h-approach { font-size: clamp(44px, 7vw, 84px); line-height: 0.96; }
+@media (max-width: 640px) { #h-approach { font-size: clamp(36px, 10vw, 52px); } }
 
 /* Reveal helper (starts subtly visible so nothing ever stays blank) */
 .reveal {
@@ -428,7 +434,7 @@ main > header, main > section { scroll-margin-top: 84px; }
 }
 .chain {
   display: grid;
-  gap: 6px;
+  gap: 2px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -437,14 +443,14 @@ main > header, main > section { scroll-margin-top: 84px; }
   appearance: none;
   background: none;
   border: 0;
-  padding: 6px 0;
+  padding: 4px 0;
   text-align: left;
   cursor: pointer;
   font-family: var(--display);
   font-weight: 700;
-  font-size: clamp(26px, 4.2vw, 52px);
-  line-height: 1.05;
-  letter-spacing: -0.03em;
+  font-size: clamp(19px, 2.4vw, 30px);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
   color: rgba(244, 238, 232, 0.24);
   transition: color 240ms ease-out, transform 280ms var(--ease-out);
 }
@@ -1082,7 +1088,7 @@ main > header, main > section { scroll-margin-top: 84px; }
   .hero-grid { grid-template-columns: 1fr; align-items: start; }
   .portrait { width: 132px; }
   .stats-grid { grid-template-columns: repeat(2, 1fr); }
-  .stat:nth-child(3) { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); }
+  .stat:nth-child(3) { border-left: 0; border-top: 1px solid var(--line); }
   .stat:nth-child(4) { border-top: 1px solid var(--line); }
   .thesis-grid { grid-template-columns: 1fr; }
   .case { grid-template-columns: 1fr; gap: 18px; padding: 32px 0; }
@@ -1110,9 +1116,8 @@ main > header, main > section { scroll-margin-top: 84px; }
   .ghost-marquee { top: 4px; }
   .ghost-track span { font-size: 48px; }
   .fx-hs svg { min-width: 620px; }
-  .stat { padding: 18px 12px 18px 0; }
+  .stat { padding: 18px 12px; }
   .stat + .stat { padding-left: 12px; }
-  .stat:nth-child(3) { padding-left: 0; }
   .stat b { font-size: clamp(22px, 6.2vw, 30px); }
   .outro { padding-top: 290px; padding-bottom: 60px; }
 }
@@ -1122,6 +1127,66 @@ main > header, main > section { scroll-margin-top: 84px; }
   .bar, .ring, .reveal { transition: none; transform: none; opacity: 1; stroke-dashoffset: 0; }
   #orb-canvas { display: none; }
   .orb-mode-pill { display: none; }
+}
+
+/* ============================================================
+   PRINT / PDF — светлая 2-страничная версия A4
+   (интерактивный слой скрывается, печатается только .print-doc)
+   ============================================================ */
+.print-doc { display: none; }
+@media print {
+  @page { size: A4; margin: 10.5mm 11.5mm 9mm; }
+  :root {
+    color-scheme: light;
+    --ground: #ffffff; --surface: #ffffff; --surface-glass: #ffffff;
+    --ink: #16121a; --soft: #443e4a; --faint: #6d6471;
+    --line: #d8d1db; --line-strong: #b9b0be; --ember: #c2410c; --ember-soft: #9a3412;
+  }
+  html, body { background: #fff !important; color: #16121a !important; }
+  body { font-size: 9pt; line-height: 1.38; overflow: visible; }
+  body > *:not(.print-doc) { display: none !important; }
+  .print-doc { display: block !important; }
+  .print-doc * { box-sizing: border-box; }
+  .pd-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10mm; border-bottom: 2px solid #16121a; padding-bottom: 2.6mm; }
+  .pd-head h1 { font-family: var(--display); font-size: 20pt; line-height: 1; letter-spacing: -0.01em; margin: 0 0 1.6mm; }
+  .pd-role { font-family: var(--display); font-size: 9.5pt; font-weight: 600; color: #9a3412; margin-bottom: 1.4mm; }
+  .pd-meta { font-size: 8.2pt; color: #443e4a; }
+  .pd-contacts { text-align: right; font-size: 8.2pt; line-height: 1.55; color: #443e4a; white-space: nowrap; }
+  .pd-contacts b { display: block; font-weight: 600; color: #16121a; font-size: 8.4pt; }
+  .pd-sum { margin: 2.6mm 0 2.4mm; font-size: 8.8pt; color: #2c2731; text-align: justify; }
+  .pd-stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #d8d1db; border-bottom: 1px solid #d8d1db; margin-bottom: 3.2mm; }
+  .pd-stat { padding: 1.8mm 2.4mm; border-left: 1px solid #d8d1db; }
+  .pd-stat:first-child { border-left: 0; padding-left: 0; }
+  .pd-stat b { display: block; font-family: var(--display); font-size: 12.5pt; line-height: 1.05; color: #16121a; white-space: nowrap; }
+  .pd-stat span { display: block; margin-top: 0.9mm; font-size: 7.4pt; line-height: 1.3; color: #5c5563; }
+  .print-doc h2 { font-family: var(--display); font-size: 8.6pt; letter-spacing: 0.13em; text-transform: uppercase; color: #9a3412; margin: 3.6mm 0 1.8mm; padding-bottom: 1mm; border-bottom: 1px solid #d8d1db; }
+  .print-doc h2:first-of-type { margin-top: 0; }
+  .pd-job { margin-bottom: 2.6mm; break-inside: avoid; }
+  .pd-job-top { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+  .pd-job-top b { font-size: 9.6pt; font-weight: 600; color: #16121a; }
+  .pd-job-top i { font-style: normal; font-size: 7.8pt; color: #6d6471; white-space: nowrap; }
+  .pd-job .pd-pos { font-size: 8.4pt; color: #9a3412; font-weight: 500; margin: 0.4mm 0 1mm; }
+  .pd-job p { margin: 0 0 1mm; font-size: 8.3pt; color: #443e4a; }
+  .print-doc ul { margin: 0; padding-left: 4.2mm; }
+  .print-doc li { font-size: 8.5pt; margin-bottom: 0.7mm; color: #2c2731; }
+  .print-doc li b { font-weight: 600; color: #16121a; }
+  .pd-page2 { break-before: page; }
+  .pd-cases { width: 100%; border-collapse: collapse; margin-bottom: 1.6mm; }
+  .pd-cases td { width: 50%; vertical-align: top; padding: 0 4mm 3.2mm 0; }
+  .pd-cases td + td { padding: 0 0 3.2mm 4mm; }
+  .pd-case { border-left: 2px solid #c2410c; padding-left: 3mm; }
+  .pd-case-k { display: block; font-size: 6.9pt; letter-spacing: 0.07em; text-transform: uppercase; color: #6d6471; }
+  .pd-case b { display: block; font-family: var(--display); font-size: 10.2pt; line-height: 1.15; margin: 0.7mm 0 0.9mm; color: #16121a; }
+  .pd-case p { margin: 0; font-size: 8.2pt; color: #443e4a; }
+  .pd-flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 5mm; border-top: 1px solid #d8d1db; margin-top: 2.4mm; padding-top: 2.4mm; }
+  .pd-flow i { display: block; font-style: normal; font-family: var(--display); font-size: 7pt; color: #c2410c; }
+  .pd-flow b { display: block; font-size: 8.2pt; color: #16121a; margin: 0.5mm 0 0.6mm; }
+  .pd-flow span { display: block; font-size: 7.4pt; line-height: 1.32; color: #6d6471; }
+  .pd-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 7mm; }
+  .pd-cols h2 { margin-top: 3.2mm; }
+  .pd-skill { font-size: 8.5pt; margin-bottom: 1mm; color: #2c2731; }
+  .pd-skill b { font-weight: 600; color: #16121a; }
+  .pd-foot { margin-top: 3.4mm; padding-top: 1.8mm; border-top: 1px solid #d8d1db; display: flex; justify-content: space-between; gap: 4mm; font-size: 7.4pt; color: #6d6471; }
 }
 </style>
 </head>
@@ -1156,7 +1221,7 @@ main > header, main > section { scroll-margin-top: 84px; }
       <div>
         <p class="hero-role-tag">Head of Marketing · Marketing Lead</p>
         <h1 id="heroTitle"><span class="line"><span>Тимур</span></span><span class="line"><span>Копылов</span></span></h1>
-        <p class="lead"><strong>4,5+ года в маркетинге, Go-to-Market и управлении командами.</strong> Выстраиваю систему роста от CustDev и позиционирования до воронки, команды и выручки: участвовал в масштабировании продуктов на <strong>40+ млн ₽</strong> и построил сеть из 5 YouTube Shorts-каналов с пиком <strong>$24,1 тыс. выручки / $22,8 тыс. чистой прибыли (ROI ~1 770%)</strong>.</p>
+        <p class="lead"><strong>6 лет в коммерческих проектах, маркетинге и управлении командами.</strong> Выстраиваю систему роста от CustDev и позиционирования до воронки, команды и выручки: участвовал в масштабировании продуктов на <span class="num">40+&nbsp;млн&nbsp;₽</span> и построил сеть из 5 YouTube Shorts-каналов с пиком <span class="num">$24,1&nbsp;тыс.</span> выручки / <span class="num">$22,8&nbsp;тыс.</span> чистой прибыли (<span class="num">ROI&nbsp;~1&nbsp;770%</span>).</p>
         <div class="hero-meta">
           <div class="avail"><i></i>Открыт к предложениям · Удалённо · EdTech, SaaS, AI, FinTech</div>
           <button type="button" class="orb-mode-pill" id="orbToggle" title="Переключить режим 3D WebGL-сцены">
@@ -1169,10 +1234,10 @@ main > header, main > section { scroll-margin-top: 84px; }
 
   <section class="stats wrap" id="sec-stats" aria-label="Ключевые цифры">
     <div class="stats-grid">
-      <div class="stat"><b><span data-count="40">40</span>+<small>млн ₽</small></b><p>выручка образовательных программ с моим участием</p></div>
-      <div class="stat"><b>$24,1<small>тыс.</small></b><p>пиковый месяц сети из 5 YouTube Shorts-каналов ($22,8 тыс. прибыли, ROI ~1 770%)</p></div>
-      <div class="stat"><b><span data-count="50">50</span>+</b><p>наймов, управление командами до 12 чел, ~20 регламентов</p></div>
-      <div class="stat"><b>×<span data-count="3">3</span></b><p>рост среднего чека флагмана через продуктовую линейку</p></div>
+      <div class="stat"><b><span class="num"><span data-count="40">40</span>+<small>млн&nbsp;₽</small></span></b><p>выручка образовательных программ с моим участием</p></div>
+      <div class="stat"><b><span class="num">$24,1<small>тыс.</small></span></b><p>пиковый месяц сети из 5 YouTube Shorts-каналов (<span class="num">$22,8&nbsp;тыс.</span> прибыли, <span class="num">ROI&nbsp;~1&nbsp;770%</span>)</p></div>
+      <div class="stat"><b><span class="num"><span data-count="50">50</span>+</span></b><p>наймов, управление командами до 12&nbsp;чел, ~20 регламентов</p></div>
+      <div class="stat"><b><span class="num">×<span data-count="3">3</span></span></b><p>рост среднего чека флагмана через продуктовую линейку</p></div>
     </div>
   </section>
 
@@ -1219,7 +1284,7 @@ main > header, main > section { scroll-margin-top: 84px; }
 
     <article class="case reveal">
       <div class="figbox">
-        <div class="fig word">$24,1 тыс.<small>пиковый месяц · $22,8 тыс. чистой прибыли · ROI ~1 770%</small></div>
+        <div class="fig word"><span class="num">$24,1&nbsp;тыс.</span><small>пиковый месяц · <span class="num">$22,8&nbsp;тыс.</span> чистой прибыли · <span class="num">ROI&nbsp;~1&nbsp;770%</span></small></div>
         <div class="vis">
           <svg viewBox="0 0 320 72" role="img" aria-label="5 YouTube Shorts-каналов">
             <rect class="bar" x="0" y="0" width="320" height="8" rx="4"/>
@@ -1235,17 +1300,17 @@ main > header, main > section { scroll-margin-top: 84px; }
         <h3>Сеть из пяти YouTube Shorts-каналов</h3>
         <p class="ctx">Руководитель маркетинга и операций (Marketing / Operations Lead) · контент-производство, P&amp;L и команда</p>
         <ul>
-          <li>Вывел 5 каналов с нуля на 100% органике: пиковый месяц — <strong>$24,1 тыс. выручки</strong> и <strong>$22,8 тыс. чистой прибыли</strong> (<strong>ROI ~1 770%</strong>, документально подтверждён).</li>
-          <li>Внедрил <strong>бота автоотчётности и P&amp;L</strong>: автосбор просмотров, выручки и расходов сэкономил <strong>30–60 ч/мес</strong> (1–2 ч/день); упаковал решение как внешний инструмент за <strong>490 ₽/мес</strong> для отчётов рекламным партнёрам.</li>
-          <li>Решения на данных бота: по 48ч-динамике сохранил флагманский канал от продажи (через 2 мес — <strong>17,7M просм./48ч</strong> и <strong>$6 029 за месяц</strong>), сократил <strong>ФОТ монтажа в 8,5 раза</strong> при смене рынка и за месяц остановил убыточный тест 6 англоязычных каналов (36 роликов, $0 выручки).</li>
-          <li>Собрал контент-отдел с нуля (<strong>50+ наймов</strong>, 10 сотрудников выросли в должности) и выстроил конвейер: <strong>~20 регламентов</strong> и система KPI.</li>
+          <li>Вывел 5 каналов с нуля на 100% органике: пиковый месяц — <strong><span class="num">$24,1&nbsp;тыс.</span> выручки</strong> и <strong><span class="num">$22,8&nbsp;тыс.</span> чистой прибыли</strong> (<strong><span class="num">ROI&nbsp;~1&nbsp;770%</span></strong>, документально подтверждён).</li>
+          <li>Внедрил <strong>бота автоотчётности и P&amp;L</strong>: автосбор просмотров, выручки и расходов сэкономил <strong><span class="num">30–60&nbsp;ч/мес</span></strong> (1–2 ч/день); упаковал решение как внешний инструмент за <strong><span class="num">490&nbsp;₽/мес</span></strong> для отчётов рекламным партнёрам.</li>
+          <li>Решения на данных бота: по 48ч-динамике сохранил флагманский канал от продажи (через 2 мес — <strong><span class="num">17,7M</span> просм./48ч</strong> и <strong><span class="num">$6&nbsp;029</span> за месяц</strong>), сократил <strong>ФОТ монтажа в 8,5 раза</strong> при смене рынка и за месяц остановил убыточный тест 6 англоязычных каналов (36 роликов, $0 выручки).</li>
+          <li>Собрал контент-отдел с нуля (<strong>50+&nbsp;наймов</strong>, 10 сотрудников выросли в должности) и выстроил конвейер: <strong>~20 регламентов</strong> и система KPI.</li>
         </ul>
       </div>
     </article>
 
     <article class="case reveal">
       <div class="figbox">
-        <div class="fig"><span data-count="40">40</span>+ млн ₽<small>EdTech-кампании · 400+ учеников · 130+ тыс. новой аудитории</small></div>
+        <div class="fig"><span class="num"><span data-count="40">40</span>+&nbsp;млн&nbsp;₽</span><small>EdTech-кампании · 400+&nbsp;учеников · 130+&nbsp;тыс. новой аудитории</small></div>
         <div class="vis">
           <svg viewBox="0 0 320 112" role="img" aria-label="90% активных учеников получили результат выше ожидаемого">
             <circle class="ring-bg" cx="56" cy="56" r="44"/>
@@ -1261,30 +1326,30 @@ main > header, main > section { scroll-margin-top: 84px; }
         <h3>Онлайн-школа в нише маркетинга</h3>
         <p class="ctx">Путь от куратора до руководителя маркетинговых кампаний · EdTech</p>
         <ul>
-          <li>Участвовал в коммерческих кампаниях на <strong>40+ млн ₽</strong>: координация методологов, спикеров, кураторов, дизайнеров и технических подрядчиков.</li>
-          <li>Вместе с креатором и рекламным менеджером привлекли <strong>130+ тыс. аудитории за 2 недели</strong> через рекламные интеграции.</li>
-          <li>Собрал <strong>80% материалов курса</strong> из личного опыта; организовал 4 образовательных офлайн-ивента (два — на 30+ человек), онлайн-мероприятия, 3 съёмки контента и линейку мерча.</li>
+          <li>Участвовал в коммерческих кампаниях на <strong><span class="num">40+&nbsp;млн&nbsp;₽</span></strong>: координация методологов, спикеров, кураторов, дизайнеров и технических подрядчиков.</li>
+          <li>Вместе с креатором и рекламным менеджером привлекли <strong>130+&nbsp;тыс. аудитории за 2 недели</strong> через рекламные интеграции.</li>
+          <li>Собрал <strong>80% материалов курса</strong> из личного опыта; организовал 4 образовательных офлайн-ивента (два — на 30+&nbsp;человек), онлайн-мероприятия, 3 съёмки контента и линейку мерча.</li>
         </ul>
       </div>
     </article>
 
     <article class="case reveal">
       <div class="figbox">
-        <div class="fig">3,2+ млн ₽<small>личные проекты · рост чека флагмана ×3</small></div>
+        <div class="fig"><span class="num">3,2+&nbsp;млн&nbsp;₽</span><small>личные проекты · рост чека флагмана ×3</small></div>
         <div class="funnel">
           <span>750 подписчиков</span>
           <svg viewBox="0 0 38 10"><path d="M2 5 H34 M30 1 L35 5 L30 9"/></svg>
-          <span>1,8 млн ₽</span>
+          <span><span class="num">1,8&nbsp;млн&nbsp;₽</span></span>
         </div>
       </div>
       <div>
         <h3>Личные проекты и Go-to-Market образовательных продуктов</h3>
-        <p class="ctx">Продюсер / Marketing Lead · команды до 12 человек · 25+ CustDev</p>
+        <p class="ctx">Продюсер / Marketing Lead · команды до 12&nbsp;человек · 25+ CustDev</p>
         <ul>
-          <li><strong>Эксперт в криптовалюте:</strong> кампания на <strong>1,8 млн ₽</strong> на тёплую Telegram-базу из 750 человек (~2 400 ₽ выручки с подписчика).</li>
-          <li><strong>Наставничество по бизнесу (СНГ):</strong> <strong>900 тыс. ₽</strong> при ~1 000 охватов через точное позиционирование и оффер.</li>
-          <li><strong>Фитнес-марафон (2 эксперта):</strong> 480 тыс. ₽ на ~20 тыс. охватов; через трипвайер-интенсив и продуктовую линейку поднял средний чек флагмана в <strong>3 раза</strong> — на следующей волне продаж по моей стратегии вышли на <strong>1,5 млн ₽</strong>.</li>
-          <li>25+ глубинных интервью → карта смыслов, воронки на GetCourse + Prodamus, личные продажи на чеки до 300 тыс. ₽, привлёк $3 000 инвестиций от партнёра из Бразилии.</li>
+          <li><strong>Эксперт в криптовалюте:</strong> кампания на <strong><span class="num">1,8&nbsp;млн&nbsp;₽</span></strong> на тёплую Telegram-базу из 750&nbsp;человек (~2&nbsp;400&nbsp;₽ выручки с подписчика).</li>
+          <li><strong>Наставничество по бизнесу (СНГ):</strong> <strong><span class="num">900&nbsp;тыс.&nbsp;₽</span></strong> при ~1&nbsp;000 охватов через точное позиционирование и оффер.</li>
+          <li><strong>Фитнес-марафон (2 эксперта):</strong> <span class="num">480&nbsp;тыс.&nbsp;₽</span> на ~20&nbsp;тыс. охватов; через трипвайер-интенсив и продуктовую линейку поднял средний чек флагмана в <strong>3 раза</strong> — на следующей волне продаж по моей стратегии вышли на <strong><span class="num">1,5&nbsp;млн&nbsp;₽</span></strong>.</li>
+          <li>25+ глубинных интервью → карта смыслов, воронки на GetCourse + Prodamus, личные продажи на чеки до <span class="num">300&nbsp;тыс.&nbsp;₽</span>, привлёк $3&nbsp;000 инвестиций от партнёра из Бразилии.</li>
         </ul>
         <div class="chart">
           <h4>Выручка личных проектов</h4>
@@ -1305,10 +1370,10 @@ main > header, main > section { scroll-margin-top: 84px; }
               <rect class="bar" x="232" y="116" width="131" height="22" rx="4" style="transition-delay:140ms"/>
               <rect class="bar alt" x="232" y="166" width="408" height="22" rx="4" style="transition-delay:210ms"/>
               <g class="vnum">
-                <text x="734" y="32">1,8 млн ₽</text>
-                <text x="489" y="82">900 тыс. ₽</text>
-                <text x="375" y="132">480 тыс. ₽</text>
-                <text x="652" y="182">1,5 млн ₽</text>
+                <text x="734" y="32">1,8&nbsp;млн&nbsp;₽</text>
+                <text x="489" y="82">900&nbsp;тыс.&nbsp;₽</text>
+                <text x="375" y="132">480&nbsp;тыс.&nbsp;₽</text>
+                <text x="652" y="182">1,5&nbsp;млн&nbsp;₽</text>
               </g>
             </svg>
             </div>
@@ -1330,9 +1395,9 @@ main > header, main > section { scroll-margin-top: 84px; }
         <h3>Закрытый бойцовский клуб «Первый номер»</h3>
         <p class="ctx">Операционный маркетинг, кастомная CRM и AI-автоматизация · с 2023 года</p>
         <ul>
-          <li>Спроектировал <strong>кастомную CRM</strong> через продуктовые ТЗ с разработчиком: 7-этапный канбан, вебхук Tilda с UTM, движок автозадач с 2-мес. адаптацией, автороутинг, 10+ фильтров, мобильный обзвон в 1 тап (пакет из 17 UX-правок за релиз). <strong>Эффект:</strong> экономия <strong>5 500 ₽/мес</strong>, первичный прозвон за <strong>5–15 минут</strong> ежедневно, делегирование части каналов и <strong>48% конверсия</strong> в старт.</li>
+          <li>Спроектировал <strong>кастомную CRM</strong> через продуктовые ТЗ с разработчиком: 7-этапный канбан, вебхук Tilda с UTM, движок автозадач с 2-мес. адаптацией, автороутинг, 10+ фильтров, мобильный обзвон в 1 тап (пакет из 17 UX-правок за релиз). <strong>Эффект:</strong> экономия <strong><span class="num">5&nbsp;500&nbsp;₽/мес</span></strong>, первичный прозвон за <strong><span class="num">5–15&nbsp;минут</span></strong> ежедневно, делегирование части каналов и <strong>48% конверсия</strong> в старт.</li>
           <li>Внедрил <strong>AI-агента для командных турниров</strong> (цикл 4 мес / 10 недель, 64–120 участников, 8–30 команд): балансировка составов по 66+ анкетам, автосоздание чатов с правами капитанам, рассылка ~60 приглашений, 14-стр. регламент и подсчёт баллов.</li>
-          <li>Автоматизировал синхронизацию <strong>~150 лидов/мес Яндекс.Директа</strong> из CRM в Google Таблицы директологу: с <strong>~3–3,5 ч/мес</strong> до <strong>~14 секунд</strong> в одну команду.</li>
+          <li>Автоматизировал синхронизацию <strong>~150&nbsp;лидов/мес Яндекс.Директа</strong> из CRM в Google Таблицы директологу: с <strong>~<span class="num">3–3,5&nbsp;ч/мес</span></strong> до <strong>~14&nbsp;секунд</strong> в одну команду.</li>
           <li>Провёл ребрендинг («Другой бой» → «Первый номер») с руководителем и собрал сайт <a href="https://fightclub-no1.ru/" target="_blank" rel="noopener">fightclub-no1.ru</a> с дизайнером; координирую подрядчиков по трафику (Яндекс.Директ, Авито), найм и офлайн-ивенты.</li>
         </ul>
       </div>
@@ -1346,11 +1411,11 @@ main > header, main > section { scroll-margin-top: 84px; }
         <h3>AI-инструменты в маркетинговых операциях</h3>
         <p class="ctx">Автоматизация отчётности, исследований и рабочих процессов</p>
         <ul>
-          <li><strong>Бот автоотчётности и P&amp;L (5 YouTube Shorts-каналов):</strong> автосбор просмотров, выручки и расходов → экономия <strong>30–60 ч/мес</strong>, управляемые решения по ФОТ (×8,5) и флагману ($6 029/мес); упакован как внешний инструмент (<strong>490 ₽/мес</strong>) для отчётов рекламным партнёрам.</li>
-          <li><strong>Продуктовые ТЗ для кастомной CRM (crm.fightclub-no1.ru):</strong> 7-этапный канбан, вебхук Tilda + UTM, автороутинг, 2-мес. движок автозадач и 17 UX-правок за релиз → экономия <strong>5 500 ₽/мес</strong>, прозвон за <strong>5–15 мин</strong>, <strong>48% конверсия</strong> в старт.</li>
+          <li><strong>Бот автоотчётности и P&amp;L (5 YouTube Shorts-каналов):</strong> автосбор просмотров, выручки и расходов → экономия <strong><span class="num">30–60&nbsp;ч/мес</span></strong>, управляемые решения по ФОТ (×8,5) и флагману (<span class="num">$6&nbsp;029</span>/мес); упакован как внешний инструмент (<strong><span class="num">490&nbsp;₽/мес</span></strong>) для отчётов рекламным партнёрам.</li>
+          <li><strong>Продуктовые ТЗ для кастомной CRM (crm.fightclub-no1.ru):</strong> 7-этапный канбан, вебхук Tilda + UTM, автороутинг, 2-мес. движок автозадач и 17 UX-правок за релиз → экономия <strong><span class="num">5&nbsp;500&nbsp;₽/мес</span></strong>, прозвон за <strong><span class="num">5–15&nbsp;мин</span></strong>, <strong>48% конверсия</strong> в старт.</li>
           <li><strong>AI-агент командных турниров (64–120 участников):</strong> балансировка составов по 66+ анкетам, автосоздание чатов с правами капитанам, ~60 персонализированных приглашений, 14-стр. регламент и подсчёт баллов.</li>
-          <li><strong>Скрипт синхронизации Яндекс.Директа (CRM → Google Таблицы):</strong> автовыгрузка ~150 лидов/мес директологу в одну команду → с <strong>~3–3,5 ч/мес</strong> до <strong>~14 секунд</strong> без ручных ошибок.</li>
-          <li><strong>Личный дашборд контроля KPI и финансов + онлайн-гайд + LLM:</strong> дашборд (банк/ZenMoney, CRM, календарь, метрики) снял <strong>~8–10 ч/мес</strong> сводки из 5–6 источников; собран интерактивный онлайн-гайд онбординга (<strong>~500 пользователей</strong>); Claude/ChatGPT/Perplexity ускоряют CustDev-аналитику и упаковку.</li>
+          <li><strong>Скрипт синхронизации Яндекс.Директа (CRM → Google Таблицы):</strong> автовыгрузка ~150&nbsp;лидов/мес директологу в одну команду → с <strong>~<span class="num">3–3,5&nbsp;ч/мес</span></strong> до <strong>~14&nbsp;секунд</strong> без ручных ошибок.</li>
+          <li><strong>Личный дашборд контроля KPI и финансов + онлайн-гайд + LLM:</strong> дашборд (банк/ZenMoney, CRM, календарь, метрики) снял <strong>~<span class="num">8–10&nbsp;ч/мес</span></strong> сводки из 5–6 источников; собран интерактивный онлайн-гайд онбординга (<strong>~500 пользователей</strong>); Claude/ChatGPT/Perplexity ускоряют CustDev-аналитику и упаковку.</li>
         </ul>
 
         <div class="ai-deck" aria-label="Схема AI-процессов">
@@ -1366,8 +1431,8 @@ main > header, main > section { scroll-margin-top: 84px; }
           </div>
           <div class="ai-flow" id="aiFlow">
             <div class="ai-node"><small>01 / Вход</small><b>5 YouTube Shorts-каналов, просмотры, расходы и выручка</b></div>
-            <div class="ai-node"><small>02 / Автоматизация</small><b>Бот сводит помесячный P&amp;L и отчёты рекламодателям (490 ₽/мес)</b></div>
-            <div class="ai-node out"><small>03 / Эффект</small><b>−30–60 ч/мес, ФОТ монтажа ×8,5 вниз, флагман $6 029/мес</b></div>
+            <div class="ai-node"><small>02 / Автоматизация</small><b>Бот сводит помесячный P&amp;L и отчёты рекламодателям (<span class="num">490&nbsp;₽/мес</span>)</b></div>
+            <div class="ai-node out"><small>03 / Эффект</small><b>−<span class="num">30–60&nbsp;ч/мес</span>, ФОТ монтажа ×8,5 вниз, флагман <span class="num">$6&nbsp;029</span>/мес</b></div>
           </div>
         </div>
       </div>
@@ -1412,7 +1477,7 @@ main > header, main > section { scroll-margin-top: 84px; }
       <div>
         <h3>Образовательная и медиа-экосистема (NDA)</h3>
         <div class="pos">Руководитель маркетинга и операций (Marketing / Operations Lead) · удалённо</div>
-        <p>Единая экосистема вокруг личного бренда предпринимателя: онлайн-школа по маркетингу, сеть из 5 YouTube Shorts-каналов и курс по ИИ-инженерии. Коммерческие кампании на 40+ млн ₽, пиковый месяц YouTube-сети — $24,1 тыс. выручки / $22,8 тыс. прибыли (ROI ~1 770%), бот P&amp;L (−30–60 ч/мес, упакован за 490 ₽/мес), сокращение ФОТ монтажа ×8,5, 50+ наймов (10 выросли в должности), 130+ тыс. аудитории за 2 недели и ~20 регламентов.</p>
+        <p>Единая экосистема вокруг личного бренда предпринимателя: онлайн-школа по маркетингу, сеть из 5 YouTube Shorts-каналов и курс по ИИ-инженерии. Коммерческие кампании на <span class="num">40+&nbsp;млн&nbsp;₽</span>, пиковый месяц YouTube-сети — <span class="num">$24,1&nbsp;тыс.</span> выручки / <span class="num">$22,8&nbsp;тыс.</span> прибыли (<span class="num">ROI&nbsp;~1&nbsp;770%</span>), бот P&amp;L (−<span class="num">30–60&nbsp;ч/мес</span>, упакован за <span class="num">490&nbsp;₽/мес</span>), сокращение ФОТ монтажа ×8,5, 50+&nbsp;наймов (10 выросли в должности), 130+&nbsp;тыс. аудитории за 2 недели и ~20 регламентов.</p>
       </div>
     </div>
     <div class="job reveal">
@@ -1420,7 +1485,7 @@ main > header, main > section { scroll-margin-top: 84px; }
       <div>
         <h3>Бойцовский клуб «Первый номер» (ранее «Другой бой»)</h3>
         <div class="pos">Параллельный проект · операционный маркетинг, воронка и CRM</div>
-        <p>Проектирование кастомной CRM (экономия 5 500 ₽/мес, прозвон 5–15 мин, конверсия 48%), AI-агент командных турниров (64–120 участников), автовыгрузка ~150 лидов/мес ЯД за ~14 сек, ребрендинг, координация подрядчиков по трафику, найм и ивенты.</p>
+        <p>Проектирование кастомной CRM (экономия <span class="num">5&nbsp;500&nbsp;₽/мес</span>, прозвон <span class="num">5–15&nbsp;мин</span>, конверсия 48%), AI-агент командных турниров (64–120 участников), автовыгрузка ~150&nbsp;лидов/мес ЯД за ~14&nbsp;сек, ребрендинг, координация подрядчиков по трафику, найм и ивенты.</p>
       </div>
     </div>
     <div class="job reveal">
@@ -1428,7 +1493,7 @@ main > header, main > section { scroll-margin-top: 84px; }
       <div>
         <h3>Проектная занятость и консалтинг</h3>
         <div class="pos">Руководитель маркетинга и продюсер образовательных продуктов · удалённо</div>
-        <p>Личные проекты на 3,2+ млн ₽: фитнес-марафон (чек флагмана ×3 → 1,5 млн ₽), крипто-продукт (1,8 млн ₽ на базе 750 чел), бизнес-наставничество (900 тыс. ₽ на ~1 000 охватов). 25+ CustDev, команда до 12 чел, личные продажи до 300 тыс. ₽.</p>
+        <p>Личные проекты на <span class="num">3,2+&nbsp;млн&nbsp;₽</span>: фитнес-марафон (чек флагмана ×3 → <span class="num">1,5&nbsp;млн&nbsp;₽</span>), крипто-продукт (<span class="num">1,8&nbsp;млн&nbsp;₽</span> на базе 750&nbsp;чел), бизнес-наставничество (<span class="num">900&nbsp;тыс.&nbsp;₽</span> на ~1&nbsp;000 охватов). 25+ CustDev, команда до 12&nbsp;чел, личные продажи до <span class="num">300&nbsp;тыс.&nbsp;₽</span>.</p>
       </div>
     </div>
   </section>
@@ -1444,7 +1509,7 @@ main > header, main > section { scroll-margin-top: 84px; }
       <div class="skill-group">
         <h3>Управление и процессы</h3>
         <div class="tags">
-          <span>Управление командой (до 12 чел)</span>
+          <span>Управление командой (до 12&nbsp;чел)</span>
           <span>Найм и онбординг (50+)</span>
           <span>Регламенты и KPI</span>
           <span>Управление подрядчиками</span>
@@ -1505,7 +1570,7 @@ main > header, main > section { scroll-margin-top: 84px; }
         <a href="https://t.me/timurkopylov" target="_blank" rel="noopener">@timurkopylov</a>
         <a href="https://www.linkedin.com/in/timur-kopylov/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="CV_Timur_Kopylov_Head_of_Marketing.docx" download>Скачать резюме (DOCX · ATS)</a>
-        <span class="fx-copy" role="button" tabindex="0" title="Нажмите, чтобы скопировать">+7 926 310-79-89</span>
+        <span class="fx-copy" role="button" tabindex="0" title="Нажмите, чтобы скопировать">+7&nbsp;926&nbsp;310-79-89</span>
         <span class="fx-copy" role="button" tabindex="0" title="Нажмите, чтобы скопировать">kopylov.timur@gmail.com</span>
       </div>
       <div class="foot">
@@ -1515,6 +1580,161 @@ main > header, main > section { scroll-margin-top: 84px; }
     </div>
   </section>
 </main>
+
+<div class="print-doc">
+  <header class="pd-head">
+    <div>
+      <h1>Тимур Копылов</h1>
+      <div class="pd-role">Руководитель маркетинга и операций · Head of Marketing / Marketing Lead</div>
+      <div class="pd-meta">Москва · удалённо (РФ и международные команды) · 6&nbsp;лет в коммерческих проектах, маркетинге и управлении командами</div>
+    </div>
+    <div class="pd-contacts">
+      <b>+7 926 310-79-89</b>
+      kopylov.timur@gmail.com<br>
+      t.me/timurkopylov<br>
+      linkedin.com/in/timur-kopylov
+    </div>
+  </header>
+
+  <p class="pd-sum">Руководитель маркетинга и маркетинговых операций: 6&nbsp;лет в коммерческих проектах, маркетинге и управлении командами. Выстраиваю управляемую систему роста — от CustDev и позиционирования до воронки, команды и P&amp;L. В портфеле: <span class="num">40+&nbsp;млн&nbsp;₽</span> коммерческих кампаний EdTech-продуктов, сеть из 5 YouTube Shorts-каналов с пиком <span class="num">$24,1&nbsp;тыс.</span> выручки и <span class="num">$22,8&nbsp;тыс.</span> чистой прибыли (<span class="num">ROI&nbsp;~1&nbsp;770%</span>), кастомная CRM и AI-автоматизация маркетинговых операций.</p>
+
+  <div class="pd-stats">
+    <div class="pd-stat"><b>40+&nbsp;млн&nbsp;₽</b><span>выручка образовательных программ с моим участием</span></div>
+    <div class="pd-stat"><b>$24,1&nbsp;тыс.</b><span>пиковый месяц сети из 5 YouTube Shorts-каналов (ROI&nbsp;~1&nbsp;770%)</span></div>
+    <div class="pd-stat"><b>50+</b><span>наймов, команды до 12 человек, ~20 регламентов</span></div>
+    <div class="pd-stat"><b>48%</b><span>конверсия из открытого урока в старт после CRM-воронки</span></div>
+  </div>
+
+  <h2>Опыт работы</h2>
+
+  <div class="pd-job">
+    <div class="pd-job-top"><b>Образовательная и медиа-экосистема (NDA)</b><i>Окт 2023 — сейчас</i></div>
+    <div class="pd-pos">Руководитель маркетинга и операций (Marketing / Operations Lead) · удалённо</div>
+    <p>Единая экосистема вокруг личного бренда предпринимателя: онлайн-школа по маркетингу, сеть из 5 YouTube Shorts-каналов и программа по ИИ-инженерии.</p>
+    <ul>
+      <li><b>Сеть каналов:</b> вывел 5 каналов с нуля на 100% органике — пиковый месяц <span class="num">$24,1&nbsp;тыс.</span> выручки и <span class="num">$22,8&nbsp;тыс.</span> чистой прибыли (<span class="num">ROI&nbsp;~1&nbsp;770%</span>, документально подтверждён).</li>
+      <li><b>Бот автоотчётности и P&amp;L:</b> автосбор просмотров, выручки и расходов — экономия <span class="num">30–60&nbsp;ч/мес</span>; упакован как внешний инструмент за <span class="num">490&nbsp;₽/мес</span> для отчётов рекламным партнёрам.</li>
+      <li><b>Решения на данных:</b> по 48ч-динамике сохранил флагманский канал (<span class="num">17,7M</span> просм./48ч, <span class="num">$6&nbsp;029</span> за месяц), сократил ФОТ монтажа в 8,5 раза, за месяц остановил убыточный тест 6 англоязычных каналов.</li>
+      <li><b>Команда и процессы:</b> 50+ наймов (10 сотрудников выросли в должности), ~20 регламентов и KPI, 130+&nbsp;тыс. новой аудитории за 2 недели рекламными интеграциями.</li>
+      <li><b>Онлайн-школа:</b> 40+&nbsp;млн&nbsp;₽ коммерческих кампаний, 400+ учеников (90% — результат выше ожидаемого), 80% материалов курса, 4 офлайн-ивента и линейка мерча.</li>
+    </ul>
+  </div>
+
+  <div class="pd-job">
+    <div class="pd-job-top"><b>Бойцовский клуб «Первый номер» (ранее «Другой бой»)</b><i>Сен 2023 — сейчас</i></div>
+    <div class="pd-pos">Параллельный проект · операционный маркетинг, воронка и CRM · fightclub-no1.ru</div>
+    <ul>
+      <li><b>Кастомная CRM (crm.fightclub-no1.ru):</b> продуктовые ТЗ на 7-этапный канбан, вебхук Tilda + UTM, движок автозадач, автороутинг, 10+ фильтров, обзвон в 1 тап, 17 UX-правок за релиз → экономия <span class="num">5&nbsp;500&nbsp;₽/мес</span>, прозвон за <span class="num">5–15&nbsp;минут</span>, <b>48% конверсия</b> в старт.</li>
+      <li><b>AI-агент командных турниров</b> (64–120 участников, 8–30 команд): балансировка составов по 66+ анкетам, автосоздание чатов с правами капитанам, ~60 приглашений, 14-страничный регламент.</li>
+      <li><b>Синхронизация Яндекс.Директа</b> (CRM → Google Таблицы, ~150 лидов/мес): с <span class="num">3–3,5&nbsp;ч/мес</span> до <span class="num">~14&nbsp;секунд</span> в одну команду — без ручных ошибок.</li>
+      <li><b>Ребрендинг и сайт:</b> «Другой бой» → «Первый номер» совместно с руководителем, запуск fightclub-no1.ru с дизайнером, координация подрядчиков по трафику, найм и офлайн-ивенты.</li>
+    </ul>
+  </div>
+
+  <div class="pd-job">
+    <div class="pd-job-top"><b>Проектная занятость и консалтинг</b><i>Мар 2022 — Сен 2024</i></div>
+    <div class="pd-pos">Руководитель маркетинга и продюсер образовательных продуктов · удалённо</div>
+    <ul>
+      <li><b>Личные проекты на <span class="num">3,2+&nbsp;млн&nbsp;₽</span>:</b> крипто-продукт <span class="num">1,8&nbsp;млн&nbsp;₽</span> на базе 750 человек, бизнес-наставничество <span class="num">900&nbsp;тыс.&nbsp;₽</span> на ~1&nbsp;000 охватов, фитнес-марафон <span class="num">480&nbsp;тыс.&nbsp;₽</span> на ~20&nbsp;тыс. охватов.</li>
+      <li><b>Монетизация:</b> поднял средний чек флагмана в 3 раза через трипвайер и продуктовую линейку — следующая волна продаж дала <span class="num">1,5&nbsp;млн&nbsp;₽</span>.</li>
+      <li><b>Исследования и продажи:</b> 25+ глубинных CustDev-интервью, воронки на GetCourse + Prodamus, личные продажи на чеки до <span class="num">300&nbsp;тыс.&nbsp;₽</span>, команда до 12 человек, $3&nbsp;000 инвестиций от партнёра.</li>
+    </ul>
+  </div>
+
+  <div class="pd-page2">
+  <h2>AI и автоматизация маркетинга</h2>
+  <ul>
+    <li><b>Бот P&amp;L для сети каналов:</b> −30–60&nbsp;ч/мес ручной отчётности и внешний продукт за 490&nbsp;₽/мес.</li>
+    <li><b>Продуктовые ТЗ и CRM:</b> 7-этапная воронка, вебхук Tilda + UTM, автороутинг, 17 UX-правок за релиз, 48% конверсия.</li>
+    <li><b>AI-агент турниров:</b> полный 10-недельный цикл на 64–120 участников без ручной балансировки составов.</li>
+    <li><b>Вайбкодинг-скрипт синка лидов:</b> ~150 лидов/мес Яндекс.Директа, 3,5&nbsp;ч/мес → 14 секунд.</li>
+    <li><b>Личный дашборд KPI и финансов + онлайн-гайд:</b> −8–10&nbsp;ч/мес сводки из 5–6 источников, онбординг ~500 пользователей.</li>
+  </ul>
+
+  <h2>Избранные кейсы</h2>
+  <table class="pd-cases"><tbody>
+    <tr>
+      <td>
+      <div class="pd-case">
+            <span class="pd-case-k">Контент и монетизация · YouTube Shorts</span>
+            <b><span class="num">$24,1&nbsp;тыс.</span> выручки за месяц</b>
+            <p>Сеть из 5 каналов с нуля на 100% органике: <span class="num">$22,8&nbsp;тыс.</span> чистой прибыли и <span class="num">ROI&nbsp;~1&nbsp;770%</span>; на флагмане — <span class="num">17,7M</span> просмотров за 48 часов.</p>
+          </div>
+      </td>
+      <td>
+      <div class="pd-case">
+            <span class="pd-case-k">Продуктовая линейка · онлайн-школа</span>
+            <b><span class="num">40+&nbsp;млн&nbsp;₽</span> кампаний</b>
+            <p>400+ учеников (90% — результат выше ожидаемого), рост среднего чека флагмана в 3 раза через трипвайер, 80% материалов курса.</p>
+          </div>
+      </td>
+    </tr>
+    <tr>
+      <td>
+      <div class="pd-case">
+            <span class="pd-case-k">CRM и воронка · бойцовский клуб</span>
+            <b>48% конверсия в старт</b>
+            <p>Кастомная CRM с 7-этапным канбаном и автороутингом: прозвон за <span class="num">5–15&nbsp;минут</span>, экономия <span class="num">5&nbsp;500&nbsp;₽/мес</span>, 17 UX-правок за релиз.</p>
+          </div>
+      </td>
+      <td>
+      <div class="pd-case">
+            <span class="pd-case-k">AI-операции · внутренние инструменты</span>
+            <b>−30–60 ч рутины в месяц</b>
+            <p>Бот автоотчётности и P&amp;L, синк лидов Яндекс.Директа с <span class="num">3,5&nbsp;ч</span> до 14 секунд, AI-агент турниров на 64–120 участников.</p>
+          </div>
+      </td>
+    </tr>
+    <tr>
+      <td>
+      <div class="pd-case">
+            <span class="pd-case-k">Привлечение · рекламные интеграции</span>
+            <b>130+ тыс. новой аудитории</b>
+            <p>За 2 недели интеграций; 4 офлайн-ивента, линейка мерча и контент-партнёрства как дополнительные точки контакта.</p>
+          </div>
+      </td>
+      <td>
+      <div class="pd-case">
+            <span class="pd-case-k">Команда · найм и рост</span>
+            <b>50+ наймов</b>
+            <p>10 сотрудников выросли в должности, ~20 регламентов и KPI; управление командами до 12 человек и подрядчиками.</p>
+          </div>
+      </td>
+    </tr>
+  </tbody></table>
+
+  <div class="pd-cols">
+    <div>
+      <h2>Навыки</h2>
+      <div class="pd-skill"><b>Управление:</b> команды до 12 человек, найм и онбординг (50+), регламенты и KPI, подрядчики, кросс-функциональная работа.</div>
+      <div class="pd-skill"><b>Маркетинг и продукт:</b> CustDev и анализ ЦА, позиционирование и офферы, Go-to-Market, воронки и CJM, контент и YouTube-органика, юнит-экономика (CAC/LTV/ROI), CRM-маркетинг, event-маркетинг.</div>
+      <div class="pd-skill"><b>AI и стек:</b> AI-автоматизация и LLM, вайбкодинг (страницы, прототипы), постановка ТЗ на CRM, GetCourse и CRM, Notion, Miro, Figma.</div>
+    </div>
+    <div>
+      <h2>Образование и языки</h2>
+      <div class="pd-skill"><b>Воронежский экономико-правовой институт · Магистр (2023–2025)</b><br>Экономика, менеджмент предпринимательской деятельности.</div>
+      <div class="pd-skill"><b>Университет им. С.Г. Строганова (РГХПУ) · Бакалавр (2019–2023)</b><br>Дизайн, средовой дизайн.</div>
+      <div class="pd-skill"><b>Языки:</b> русский — родной, английский — B2.</div>
+      <div class="pd-skill"><b>Формат:</b> полная удалёнка, готов к работе с международными командами.</div>
+      <h2>Дополнительно</h2>
+      <div class="pd-skill">Онлайн-гайд по маркетингу (~500 пользователей), линейка мерча и 4 офлайн-ивента, наставничество и публичные выступления.</div>
+    </div>
+  </div>
+
+  <h2>Как я работаю</h2>
+  <div class="pd-flow">
+    <div><i>01</i><b>CustDev и данные</b><span>интервью, аналитика, гипотезы роста</span></div>
+    <div><i>02</i><b>Позиционирование</b><span>оффер, сегменты, продуктовая линейка</span></div>
+    <div><i>03</i><b>Воронка и контент</b><span>GTM, каналы, CRM и удержание</span></div>
+    <div><i>04</i><b>Команда и P&amp;L</b><span>регламенты, KPI, юнит-экономика</span></div>
+  </div>
+
+  <div class="pd-foot">
+    <span>Тимур Копылов · +7 926 310-79-89 · kopylov.timur@gmail.com · t.me/timurkopylov</span>
+    <span>Интерактивная версия и кейсы: CV (2026)</span>
+  </div>
+  </div>
+</div>
 
 <div class="fx-side" id="fxSide" role="navigation" aria-label="Разделы страницы"></div>
 <div class="fx-toast" id="fxToast" role="status" aria-live="polite"></div>
