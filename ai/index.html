@@ -78,6 +78,418 @@ a:focus-visible, button:focus-visible, [role="button"]:focus-visible {
   transition: opacity 900ms var(--ease-out);
 }
 #orb-canvas.ready { opacity: 1; }
+
+/* Hatom-inspired WebGL fracture + particle-to-letters intro */
+#intro-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: none;
+  pointer-events: none;
+  opacity: 1;
+  background: radial-gradient(58vmax 58vmax at 50% 50%, #1d1223 0%, #0d0911 56%, #07050a 100%);
+  transition: opacity 640ms var(--ease-out);
+  will-change: opacity;
+}
+#intro-fx {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 63;
+  display: none;
+  pointer-events: none;
+}
+.intro-hint {
+  position: fixed;
+  left: 50%;
+  bottom: max(26px, env(safe-area-inset-bottom, 20px));
+  z-index: 64;
+  transform: translate3d(-50%, 8px, 0);
+  opacity: 0;
+  display: none;
+  pointer-events: none;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(244, 238, 232, 0.52);
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 238, 232, 0.12);
+  background: rgba(13, 9, 17, 0.55);
+  transition: opacity 320ms ease-out, transform 320ms var(--ease-out);
+}
+.intro-hint.on { opacity: 1; transform: translate3d(-50%, 0, 0); }
+
+body.intro-active #intro-scrim,
+body.intro-active #intro-fx { display: block; }
+body.intro-active #orb-canvas { z-index: 62; opacity: 1 !important; transition: none; }
+body.intro-scrim-out #intro-scrim { opacity: 0; }
+body.intro-orb-back #orb-canvas { z-index: 1; }
+
+/* Hold hero elements cleanly at final geometry (0 CLS) during & after intro (prevents keyframe replay flicker) */
+body.intro-hold .portrait img,
+body.intro-hold .hero-role-tag,
+body.intro-hold .hero h1 .line > span,
+body.intro-hold .hero .lead,
+body.intro-hold .hero-meta,
+body.intro-done .portrait img,
+body.intro-done .hero-role-tag,
+body.intro-done .hero h1 .line > span,
+body.intro-done .hero .lead,
+body.intro-done .hero-meta { animation: none !important; }
+
+body.intro-hold #heroTitle { opacity: 0; }
+body.intro-hold .portrait { opacity: 0; transform: scale(1.06); }
+body.intro-hold .hero-role-tag,
+body.intro-hold .hero .lead,
+body.intro-hold .hero-meta,
+body.intro-hold .stats-grid { opacity: 0; transform: translate3d(0, 18px, 0); }
+body.intro-hold .nav { opacity: 0; transform: translate3d(0, -10px, 0); }
+body.intro-hold .fx-side { opacity: 0; }
+
+body.intro-title-in #heroTitle {
+  opacity: 1;
+  transition: opacity 240ms var(--ease-out);
+}
+body.intro-rest-in .portrait {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 500ms var(--ease-out), transform 580ms var(--ease-out);
+}
+body.intro-rest-in .nav {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 420ms var(--ease-out) 60ms, transform 480ms var(--ease-out) 60ms;
+}
+body.intro-rest-in .fx-side {
+  opacity: 1;
+  transition: opacity 460ms var(--ease-out) 180ms;
+}
+body.intro-rest-in .hero-role-tag {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 420ms var(--ease-out) 40ms, transform 460ms var(--ease-out) 40ms;
+}
+body.intro-rest-in .hero .lead {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 460ms var(--ease-out) 90ms, transform 520ms var(--ease-out) 90ms;
+}
+body.intro-rest-in .hero-meta {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 460ms var(--ease-out) 140ms, transform 520ms var(--ease-out) 140ms;
+}
+body.intro-rest-in .stats-grid {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 480ms var(--ease-out) 180ms, transform 520ms var(--ease-out) 180ms;
+}
+body.intro-skip #intro-scrim,
+body.intro-skip #heroTitle,
+body.intro-skip .portrait,
+body.intro-skip .nav,
+body.intro-skip .hero-role-tag,
+body.intro-skip .hero .lead,
+body.intro-skip .hero-meta,
+body.intro-skip .stats-grid {
+  transition-duration: 180ms !important;
+  transition-delay: 0ms !important;
+}
+
+/* Variant B: Hold-to-Ignite cursor HUD ring */
+.hold-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 56px;
+  height: 56px;
+  z-index: 95;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(-100px, -100px, 0) scale(0.75);
+  transition: opacity 150ms ease-out;
+  will-change: transform, opacity;
+}
+.hold-ring.on { opacity: 1; }
+.hold-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); display: block; }
+.hold-ring .hr-bg { fill: rgba(17, 13, 20, 0.42); stroke: rgba(244, 238, 232, 0.22); stroke-width: 2.2; }
+.hold-ring .hr-fg {
+  fill: none;
+  stroke: var(--ember);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-dasharray: 125.66;
+  stroke-dashoffset: 125.66;
+}
+.bg-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(65vw 60vh at 84% 16%, rgba(255, 106, 43, 0.08), transparent 70%),
+    radial-gradient(52vw 48vh at 14% 82%, rgba(199, 75, 122, 0.08), transparent 70%);
+}
+
+main { position: relative; z-index: 2; }
+main > header, main > section { scroll-margin-top: 84px; }
+.wrap { max-width: 1160px; margin: 0 auto; padding-inline: clamp(18px, 4vw, 48px); }
+
+/* Scroll progress bar (compositor scaleX) */
+.fx-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 80;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--ember), var(--rose), var(--cyan));
+  pointer-events: none;
+}
+
+/* Nav */
+.nav {
+  position: fixed;
+  top: env(safe-area-inset-top, 0px);
+  left: 0;
+  right: 0;
+  z-index: 40;
+  padding-block: 13px;
+  background: rgba(17, 13, 20, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.nav .wrap { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+.mark-wrap { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
+.mark {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.cmd-trigger {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--soft);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: border-color 160ms ease-out, color 160ms ease-out, background-color 160ms ease-out;
+}
+.cmd-trigger:hover { border-color: var(--ember); color: var(--ink); background: rgba(255, 106, 43, 0.1); }
+.cmd-trigger kbd {
+  font-family: inherit;
+  color: var(--ember-soft);
+  font-weight: 500;
+}
+.nav-links { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(26, 20, 32, 0.72);
+  color: var(--ink);
+  transition: border-color 180ms ease-out, background-color 180ms ease-out, transform 180ms var(--ease-out);
+}
+.nav-btn:hover { border-color: var(--ember); background: rgba(255, 106, 43, 0.14); }
+.nav-btn:active { transform: scale(0.97); }
+.nav-btn.primary {
+  background: var(--ember);
+  border-color: var(--ember);
+  color: #140e10;
+  font-weight: 600;
+}
+.nav-btn.primary:hover { background: #ff7f49; border-color: #ff7f49; }
+
+/* Hero + orchestrated compositor entrance (no preloader) */
+@keyframes heroRise {
+  from { opacity: 0; transform: translate3d(0, 26px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes maskSlide {
+  from { transform: translate3d(0, 108%, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+@keyframes portraitSettle {
+  from { opacity: 0; transform: scale(1.09); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.hero { padding-top: clamp(98px, 12.5vh, 136px); padding-bottom: 36px; position: relative; }
+.hero-grid > *, .thesis-grid > *, .case > *, .job > *, .outro-grid > * { min-width: 0; }
+.hero-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: clamp(24px, 4.5vw, 64px);
+  align-items: end;
+}
+.portrait {
+  width: clamp(148px, 18vw, 236px);
+  aspect-ratio: 4 / 5;
+  border-radius: 22px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 26px 56px -22px rgba(0, 0, 0, 0.78);
+  background: var(--surface);
+}
+.portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: saturate(0.92) contrast(1.04);
+  animation: portraitSettle 820ms var(--ease-out) both;
+}
+.portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 58%, rgba(17, 13, 20, 0.45));
+  pointer-events: none;
+}
+.hero-role-tag {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ember-soft);
+  margin: 0 0 12px;
+  letter-spacing: 0.01em;
+  animation: heroRise 560ms var(--ease-out) 60ms both;
+}
+.hero h1 {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(40px, 7.4vw, 94px);
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+.hero h1 .line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.05em;
+  margin-bottom: -0.05em;
+}
+.hero h1 .line > span {
+  display: inline-block;
+  animation: maskSlide 760ms var(--ease-out) both;
+}
+.hero h1 .line:nth-child(2) > span { animation-delay: 90ms; }
+.hero .lead {
+  margin: 22px 0 0;
+  font-size: clamp(17px, 1.8vw, 20px);
+  line-height: 1.5;
+  max-width: 45ch;
+  color: var(--soft);
+  animation: heroRise 640ms var(--ease-out) 180ms both;
+}
+.hero .lead strong { color: var(--ink); font-weight: 600; }
+.hero-meta { animation: none !important; }
+
+body.intro-hold #heroTitle { opacity: 0; }
+body.intro-hold .portrait { opacity: 0; transform: scale(1.06); }
+body.intro-hold .hero-role-tag,
+body.intro-hold .hero .lead,
+body.intro-hold .hero-meta,
+body.intro-hold .stats-grid { opacity: 0; transform: translate3d(0, 18px, 0); }
+body.intro-hold .nav { opacity: 0; transform: translate3d(0, -10px, 0); }
+body.intro-hold .fx-side { opacity: 0; }
+
+body.intro-title-in #heroTitle {
+  opacity: 1;
+  transition: opacity 240ms var(--ease-out);
+}
+body.intro-rest-in .portrait {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 500ms var(--ease-out), transform 580ms var(--ease-out);
+}
+body.intro-rest-in .nav {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 420ms var(--ease-out) 60ms, transform 480ms var(--ease-out) 60ms;
+}
+body.intro-rest-in .fx-side {
+  opacity: 1;
+  transition: opacity 460ms var(--ease-out) 180ms;
+}
+body.intro-rest-in .hero-role-tag {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 420ms var(--ease-out) 40ms, transform 460ms var(--ease-out) 40ms;
+}
+body.intro-rest-in .hero .lead {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 460ms var(--ease-out) 90ms, transform 520ms var(--ease-out) 90ms;
+}
+body.intro-rest-in .hero-meta {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 460ms var(--ease-out) 140ms, transform 520ms var(--ease-out) 140ms;
+}
+body.intro-rest-in .stats-grid {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 480ms var(--ease-out) 180ms, transform 520ms var(--ease-out) 180ms;
+}
+body.intro-skip #intro-scrim,
+body.intro-skip #heroTitle,
+body.intro-skip .portrait,
+body.intro-skip .nav,
+body.intro-skip .hero-role-tag,
+body.intro-skip .hero .lead,
+body.intro-skip .hero-meta,
+body.intro-skip .stats-grid {
+  transition-duration: 180ms !important;
+  transition-delay: 0ms !important;
+}
+
+/* Variant B: Hold-to-Ignite cursor HUD ring */
+.hold-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 56px;
+  height: 56px;
+  z-index: 95;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(-100px, -100px, 0) scale(0.75);
+  transition: opacity 150ms ease-out;
+  will-change: transform, opacity;
+}
+.hold-ring.on { opacity: 1; }
+.hold-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); display: block; }
+.hold-ring .hr-bg { fill: rgba(17, 13, 20, 0.42); stroke: rgba(244, 238, 232, 0.22); stroke-width: 2.2; }
+.hold-ring .hr-fg {
+  fill: none;
+  stroke: var(--ember);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-dasharray: 125.66;
+  stroke-dashoffset: 125.66;
+}
 .bg-vignette {
   position: fixed;
   inset: 0;
@@ -262,21 +674,21 @@ main > header, main > section { scroll-margin-top: 84px; }
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 12px;
+  gap: 8px 9px;
   margin-top: 22px;
   animation: heroRise 640ms var(--ease-out) 260ms both;
 }
 .avail {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  font-size: 14px;
+  gap: 8px;
+  font-size: 13.5px;
   font-weight: 500;
   color: var(--ink);
   border: 1px solid var(--line);
   background: var(--surface-glass);
   backdrop-filter: blur(8px);
-  padding: 9px 14px;
+  padding: 8px 13px;
   border-radius: 999px;
 }
 .avail i {
@@ -294,6 +706,8 @@ main > header, main > section { scroll-margin-top: 84px; }
 }
 .orb-mode-pill {
   appearance: none;
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -301,21 +715,40 @@ main > header, main > section { scroll-margin-top: 84px; }
   font-size: 12px;
   color: var(--soft);
   border: 1px solid var(--line);
-  background: rgba(17, 13, 20, 0.6);
+  background: rgba(17, 13, 20, 0.62);
   backdrop-filter: blur(8px);
-  padding: 9px 13px;
+  padding: 8px 12px;
   border-radius: 999px;
   cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
   transition: border-color 180ms ease-out, color 180ms ease-out, background-color 180ms ease-out, transform 160ms var(--ease-out);
 }
-.orb-mode-pill:hover { border-color: var(--cyan); color: var(--ink); background: rgba(86, 194, 255, 0.1); }
+.orb-mode-pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(255, 106, 43, 0.32), rgba(199, 75, 122, 0.36));
+  transform-origin: left center;
+  transform: scaleX(var(--charge, 0));
+  pointer-events: none;
+}
+.orb-mode-pill > * { position: relative; z-index: 1; }
+.orb-mode-pill:hover { border-color: var(--ember); color: var(--ink); background: rgba(255, 106, 43, 0.1); }
+.orb-mode-pill.charging { border-color: var(--ember); color: #fff; transform: scale(0.97); }
 .orb-mode-pill:active { transform: scale(0.97); }
 .orb-mode-pill .dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--cyan);
+  background: var(--ember);
 }
+.orb-mode-pill .hold-sub {
+  color: var(--faint);
+  font-size: 11px;
+}
+.intro-replay-pill:hover { border-color: var(--ember-soft); color: var(--ember-soft); }
 
 /* Stats */
 .stats { padding-block: 16px 88px; }
@@ -1125,7 +1558,7 @@ main > header, main > section { scroll-margin-top: 84px; }
   html { scroll-behavior: auto; }
   .avail i, .hero h1 .line > span, .hero-role-tag, .hero .lead, .hero-meta, .portrait img, .ghost-track, .fx-nudge-btn .arr, .fx-hint-lbl .arr { animation: none; }
   .bar, .ring, .reveal { transition: none; transform: none; opacity: 1; stroke-dashoffset: 0; }
-  #orb-canvas { display: none; }
+  #orb-canvas, #intro-scrim, #intro-fx, .intro-hint, .hold-ring { display: none !important; }
   .orb-mode-pill { display: none; }
 }
 
@@ -1195,6 +1628,12 @@ main > header, main > section { scroll-margin-top: 84px; }
 <canvas id="orb-canvas" aria-hidden="true"></canvas>
 <div class="bg-vignette" aria-hidden="true"></div>
 <div class="fx-progress" id="fxProg" aria-hidden="true"></div>
+<div id="intro-scrim" aria-hidden="true"></div>
+<canvas id="intro-fx" aria-hidden="true"></canvas>
+<div class="intro-hint" id="introHint" aria-hidden="true">клик или скролл — пропустить</div>
+<div class="hold-ring" id="holdRing" aria-hidden="true">
+  <svg viewBox="0 0 48 48"><circle class="hr-bg" cx="24" cy="24" r="20"/><circle class="hr-fg" id="holdArc" cx="24" cy="24" r="20"/></svg>
+</div>
 
 <nav class="nav" aria-label="Навигация и контакты">
   <div class="wrap">
@@ -1224,8 +1663,11 @@ main > header, main > section { scroll-margin-top: 84px; }
         <p class="lead"><strong>AI-операции в маркетинге: 6 лет в коммерческих проектах, маркетинге и управлении командами.</strong> Забираю у команды рутину и превращаю её в инструменты: автоотчётность и P&amp;L, синхронизация лидов, CRM-воронки и агенты для операционных задач. Экономия <span class="num">30–60&nbsp;ч/мес</span> на отчётности, синк лидов с <span class="num">3,5&nbsp;ч</span> до 14 секунд, <span class="num">48%</span> конверсия в старт.</p>
         <div class="hero-meta">
           <div class="avail"><i></i>Открыт к предложениям · Удалённо · AI-продукты, SaaS, EdTech</div>
-          <button type="button" class="orb-mode-pill" id="orbToggle" title="Переключить режим 3D WebGL-сцены">
-            <span class="dot"></span><span id="orbLabel">3D: Solid + Wire</span>
+          <button type="button" class="orb-mode-pill" id="orbToggle" title="Клик — сменить режим 3D; удерживай — зарядить и взорвать сцену">
+            <span class="dot"></span><span id="orbLabel">3D: Solid + Wire</span><span class="hold-sub">· зажми</span>
+          </button>
+          <button type="button" class="orb-mode-pill intro-replay-pill" id="introReplay" title="Повторить стартовую анимацию">
+            <span aria-hidden="true">↻</span><span>Интро</span>
           </button>
         </div>
       </div>
@@ -1823,6 +2265,15 @@ main > header, main > section { scroll-margin-top: 84px; }
   let orbMode = 0; // 0: Solid+Wire, 1: Wireframe Mesh, 2: Pulse Matrix
   const orbLabels = ['3D: Solid + Wire', '3D: Wireframe', '3D: Pulse Grid'];
   let pulseEnergy = 0;
+  const orbFX = {
+    introMix: 0,     // 1 = center hero intro stage, 0 = resting corner slot
+    crack: 0,        // 0..1 incandescent fracture glow
+    explode: 0,      // 0..1 radial vertex burst
+    ringScatter: 0,  // 0..1 outer cage / rings expansion
+    holdCharge: 0,   // 0..1 Variant B interactive hold-to-ignite
+    screenX: 0.5,    // live projected orb screen X (0..1)
+    screenY: 0.5     // live projected orb screen Y (0..1)
+  };
 
   function initWebGLOrb() {
     if (reduce) return null;
@@ -1962,21 +2413,26 @@ main > header, main > section { scroll-margin-top: 84px; }
       uniform float uTime;
       uniform float uPulse;
       uniform float uMode;
+      uniform float uCrack;
+      uniform float uExplode;
       varying vec3 vViewPos;
       varying vec3 vWorldNormal;
       varying vec3 vBary;
       varying float vDisp;
+      varying vec3 vLocalPos;
       void main() {
         vec3 p = aPos;
         float n = sin(p.x * 2.3 + uTime * 0.9) * cos(p.y * 2.5 + uTime * 0.72) * sin(p.z * 2.2 + uTime * 0.62);
         float wave = sin(length(p.xy) * 5.0 - uTime * 4.2) * uPulse * 0.24;
-        float k = 1.0 + n * (0.16 + uMode * 0.04) + wave;
+        float tremor = sin(p.x * 11.5 + uTime * 22.0) * cos(p.y * 10.5 - uTime * 19.0) * uCrack * 0.045;
+        float k = 1.0 + n * (0.16 + uMode * 0.04 + uCrack * 0.12) + wave + tremor - uCrack * 0.13 + uExplode * 0.44;
         vec3 displaced = p * k;
         vec4 mv = uMV * vec4(displaced, 1.0);
         vViewPos = mv.xyz;
         vWorldNormal = normalize(mat3(uMV) * normalize(displaced + vec3(n * 0.28, -n * 0.18, n * 0.22)));
         vBary = aBary;
         vDisp = n;
+        vLocalPos = p;
         gl_Position = uProj * mv;
       }
     `;
@@ -1985,10 +2441,13 @@ main > header, main > section { scroll-margin-top: 84px; }
       varying vec3 vWorldNormal;
       varying vec3 vBary;
       varying float vDisp;
+      varying vec3 vLocalPos;
       uniform vec2 uLight;
       uniform float uScroll;
       uniform float uMode;
       uniform float uOpacity;
+      uniform float uCrack;
+      uniform float uExplode;
       void main() {
         vec3 N = normalize(vWorldNormal);
         vec3 V = normalize(-vViewPos);
@@ -2009,21 +2468,25 @@ main > header, main > section { scroll-margin-top: 84px; }
         vec3 col = baseCol + ember * d1 * 0.62 + rose * d2 * 0.54 + rimCol * fresnel * 1.15 + vec3(1.0, 0.88, 0.80) * spec * 0.72;
 
         float edgeDist = min(min(vBary.x, vBary.y), vBary.z);
-        float wire = 1.0 - smoothstep(0.015, 0.056, edgeDist);
+        float wire = 1.0 - smoothstep(0.015, 0.056 + uCrack * 0.035, edgeDist);
+
+        // Molten Hatom-style energy fissures across crystal facets during charge / fracture
+        float fField = abs(sin(vLocalPos.x * 5.8 + vDisp * 6.0) * cos(vLocalPos.y * 5.2 - vLocalPos.z * 4.4));
+        float fissure = (1.0 - smoothstep(0.0, 0.22 * uCrack + 0.015, fField)) * uCrack;
+        float heat = clamp(fissure * 1.2 + wire * uCrack * 1.35 + fresnel * uCrack * 0.9 + uExplode * 0.95, 0.0, 2.0);
+        vec3 molten = mix(vec3(1.0, 0.42, 0.14), vec3(1.0, 0.95, 0.86), clamp(heat * 0.58, 0.0, 1.0));
+
         if (uMode > 1.5) {
-          // Pulse Grid mode (holographic neon lattice)
           vec3 gridCol = mix(rose, cyan, 0.45 + 0.55 * clamp(vDisp + 0.5, 0.0, 1.0));
-          col = mix(col * 0.30, gridCol * 1.25, wire * 0.94 + fresnel * 0.45);
-          gl_FragColor = vec4(col, (0.30 + wire * 0.68 + fresnel * 0.38) * uOpacity);
+          col = mix(col * 0.30, gridCol * 1.25, wire * 0.94 + fresnel * 0.45) + molten * heat * 1.05;
+          gl_FragColor = vec4(col, (0.30 + wire * 0.68 + fresnel * 0.38 + heat * 0.35) * uOpacity);
         } else if (uMode > 0.5) {
-          // Pure Wireframe mode
-          if (wire < 0.06) discard;
+          if (wire < 0.06 && heat < 0.25) discard;
           vec3 wCol = mix(cyan, ember, 0.38 - uScroll * 0.25);
-          gl_FragColor = vec4(wCol * 1.15, wire * 0.92 * uOpacity);
+          gl_FragColor = vec4(wCol * 1.15 + molten * heat * 1.1, max(wire * 0.92, heat * 0.65) * uOpacity);
         } else {
-          // Solid + luminous faceted edges
-          col += rimCol * wire * 0.34;
-          gl_FragColor = vec4(col, 0.95 * uOpacity);
+          col += rimCol * wire * 0.34 + molten * heat * 1.15;
+          gl_FragColor = vec4(col, 0.96 * uOpacity);
         }
       }
     `;
@@ -2142,6 +2605,8 @@ main > header, main > section { scroll-margin-top: 84px; }
       light: gl.getUniformLocation(coreProg, 'uLight'),
       scroll: gl.getUniformLocation(coreProg, 'uScroll'),
       opacity: gl.getUniformLocation(coreProg, 'uOpacity'),
+      crack: gl.getUniformLocation(coreProg, 'uCrack'),
+      explode: gl.getUniformLocation(coreProg, 'uExplode'),
       aPos: gl.getAttribLocation(coreProg, 'aPos'),
       aBary: gl.getAttribLocation(coreProg, 'aBary')
     };
@@ -2172,13 +2637,29 @@ main > header, main > section { scroll-margin-top: 84px; }
 
       const midDip = Math.sin(sp * Math.PI);
       const endFade = Math.max(0, (sp - 0.78) / 0.22);
-      const fadeOp = Math.max(0.16, 0.94 - midDip * 0.68 - endFade * 0.72);
-      const posX = baseX + cx * 0.28 + midDip * 0.72;
-      const posY = baseY - cy * 0.22 - sp * 0.52;
+      const im = orbFX.introMix;
+      const hc = orbFX.holdCharge;
+      const totalCrack = Math.min(1.0, orbFX.crack + hc);
+      const fadeOp = Math.min(1.0, Math.max(0.16, 0.94 - midDip * 0.68 - endFade * 0.72) * (1 - im) + im + hc * 0.35);
 
-      let baseMV = mul(matTranslate(posX, posY, -7.2), matScale(baseS));
-      baseMV = mul(baseMV, matRotY(t * 0.16 + cx * 1.25 + sp * 5.2));
-      baseMV = mul(baseMV, matRotX(cy * 0.8 + sp * 1.2));
+      const restX = baseX + cx * 0.28 + midDip * 0.72;
+      const restY = baseY - cy * 0.22 - sp * 0.52;
+      const posX = restX * (1 - im) * (1 - hc * 0.18);
+      const posY = restY * (1 - im) * (1 - hc * 0.12);
+      const posZ = -7.2 + im * 2.15 + hc * 0.85;
+      const curScale = baseS * (1 + im * 0.44 - totalCrack * 0.12 + orbFX.explode * 0.18);
+
+      // Project live 3D orb center into normalized 2D screen coords (0..1) for burst effects
+      const clipX = proj[0] * posX;
+      const clipY = proj[5] * posY;
+      const clipW = -posZ;
+      orbFX.screenX = 0.5 + (clipX / Math.max(0.1, clipW)) * 0.5;
+      orbFX.screenY = 0.5 - (clipY / Math.max(0.1, clipW)) * 0.5;
+
+      const spinBoost = im * 1.4 + totalCrack * 2.1;
+      let baseMV = mul(matTranslate(posX, posY, posZ), matScale(curScale));
+      baseMV = mul(baseMV, matRotY(t * (0.16 + spinBoost * 0.35) + cx * 1.25 + sp * 5.2 + totalCrack * 1.8));
+      baseMV = mul(baseMV, matRotX(cy * 0.8 + sp * 1.2 + im * 0.25 + totalCrack * 0.55));
 
       // 1. Morphing Core
       gl.useProgram(coreProg);
@@ -2188,8 +2669,10 @@ main > header, main > section { scroll-margin-top: 84px; }
       gl.uniform1f(uCore.pulse, pulseEnergy);
       gl.uniform1f(uCore.mode, orbMode);
       gl.uniform2f(uCore.light, cx, cy);
-      gl.uniform1f(uCore.scroll, sp);
+      gl.uniform1f(uCore.scroll, sp * (1 - im));
       gl.uniform1f(uCore.opacity, fadeOp);
+      gl.uniform1f(uCore.crack, totalCrack);
+      gl.uniform1f(uCore.explode, orbFX.explode);
 
       gl.bindBuffer(gl.ARRAY_BUFFER, bCorePos);
       gl.enableVertexAttribArray(uCore.aPos);
@@ -2207,26 +2690,29 @@ main > header, main > section { scroll-margin-top: 84px; }
       gl.uniform1f(uLine.pt, 1.0);
       gl.enableVertexAttribArray(uLine.aPos);
 
-      // Outer wireframe cage
-      const cageMV = mul(baseMV, mul(matRotY(-t * 0.22), matRotZ(t * 0.09)));
+      // Outer wireframe cage (tightens on charge, expands on blast)
+      const cageS = 1.0 - totalCrack * 0.18 + orbFX.ringScatter * 0.88;
+      const cageMV = mul(baseMV, mul(matScale(cageS), mul(matRotY(-t * (0.22 + totalCrack * 1.4)), matRotZ(t * 0.09))));
       gl.uniformMatrix4fv(uLine.mv, false, cageMV);
-      gl.uniform4f(uLine.color, 1.0 - sp * 0.45, 0.48 + sp * 0.30, 0.20 + sp * 0.75, 0.46 * fadeOp);
+      gl.uniform4f(uLine.color, Math.min(1, 1.0 - sp * 0.45 + totalCrack * 0.5), 0.48 + sp * 0.30 + totalCrack * 0.35, 0.20 + sp * 0.75 * (1 - totalCrack), (0.46 + totalCrack * 0.44) * fadeOp);
       gl.bindBuffer(gl.ARRAY_BUFFER, bCage);
       gl.vertexAttribPointer(uLine.aPos, 3, gl.FLOAT, false, 0, 0);
       gl.drawArrays(gl.LINES, 0, cageGeo.edges.length / 3);
 
       // Ring 1
-      const r1MV = mul(baseMV, mul(matRotX(1.18), matRotZ(t * 0.14)));
+      const r1S = 1.0 - totalCrack * 0.14 + orbFX.ringScatter * 0.65;
+      const r1MV = mul(baseMV, mul(matScale(r1S), mul(matRotX(1.18), matRotZ(t * (0.14 + totalCrack * 1.1)))));
       gl.uniformMatrix4fv(uLine.mv, false, r1MV);
-      gl.uniform4f(uLine.color, 0.96, 0.93, 0.91, 0.32 * fadeOp);
+      gl.uniform4f(uLine.color, 1.0, 0.92 - totalCrack * 0.22, 0.88 - totalCrack * 0.45, (0.32 + totalCrack * 0.38) * fadeOp);
       gl.bindBuffer(gl.ARRAY_BUFFER, bRing1);
       gl.vertexAttribPointer(uLine.aPos, 3, gl.FLOAT, false, 0, 0);
       gl.drawArrays(gl.LINE_LOOP, 0, ring1.length / 3);
 
       // Ring 2
-      const r2MV = mul(baseMV, mul(matRotX(1.92), mul(matRotY(0.48), matRotZ(-t * 0.11))));
+      const r2S = 1.0 - totalCrack * 0.10 + orbFX.ringScatter * 0.95;
+      const r2MV = mul(baseMV, mul(matScale(r2S), mul(matRotX(1.92), mul(matRotY(0.48), matRotZ(-t * (0.11 + totalCrack * 0.9))))));
       gl.uniformMatrix4fv(uLine.mv, false, r2MV);
-      gl.uniform4f(uLine.color, 0.78 - sp * 0.35, 0.30 + sp * 0.42, 0.48 + sp * 0.45, 0.38 * fadeOp);
+      gl.uniform4f(uLine.color, Math.min(1, 0.78 - sp * 0.35 + totalCrack * 0.4), 0.30 + sp * 0.42 + totalCrack * 0.2, 0.48 + sp * 0.45 * (1 - totalCrack), (0.38 + totalCrack * 0.36) * fadeOp);
       gl.bindBuffer(gl.ARRAY_BUFFER, bRing2);
       gl.vertexAttribPointer(uLine.aPos, 3, gl.FLOAT, false, 0, 0);
       gl.drawArrays(gl.LINE_LOOP, 0, ring2.length / 3);
@@ -2244,11 +2730,778 @@ main > header, main > section { scroll-margin-top: 84px; }
   }
 
   const renderOrb = initWebGLOrb();
+
+  /* =====================================================================
+     2b. HATOM-INSPIRED FRACTURE EXPLOSION → PARTICLE-TO-LETTER ASSEMBLY
+         + VARIANT B HOLD-TO-IGNITE / WARP (60-120 FPS, Zero Dependencies)
+     ===================================================================== */
+  const fxCanvas = document.getElementById('intro-fx');
+  const fxCtx = fxCanvas ? fxCanvas.getContext('2d') : null;
+  const introHint = document.getElementById('introHint');
+  const holdRing = document.getElementById('holdRing');
+  const holdArc = document.getElementById('holdArc');
+  const introReplayBtn = document.getElementById('introReplay');
+
+  let fxW = innerWidth, fxH = innerHeight, fxDpr = 1;
+  function resizeFx() {
+    if (!fxCanvas) return;
+    fxDpr = Math.min(devicePixelRatio || 1, 2);
+    fxW = innerWidth;
+    fxH = innerHeight;
+    fxCanvas.width = Math.max(1, Math.floor(fxW * fxDpr));
+    fxCanvas.height = Math.max(1, Math.floor(fxH * fxDpr));
+  }
+  resizeFx();
+  addEventListener('resize', resizeFx, { passive: true });
+
+  // Easing helpers
+  const easeOutCubic = x => 1 - Math.pow(1 - x, 3);
+  const easeOutQuint = x => 1 - Math.pow(1 - x, 5);
+  const easeInQuad = x => x * x;
+  const easeInOutCubic = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+
+  // Sample exact pixel-perfect glyph targets for #heroTitle ("Тимур" / "Копылов")
+  function sampleHeroTitleTargets() {
+    const h1 = document.getElementById('heroTitle');
+    if (!h1) return [];
+    const spans = [...h1.querySelectorAll('.line > span')];
+    if (!spans.length) return [];
+    const cs = getComputedStyle(h1);
+    const fontSize = parseFloat(cs.fontSize) || 72;
+    const fontWeight = cs.fontWeight || '800';
+    const fontFamily = cs.fontFamily || 'Unbounded, sans-serif';
+    const lsRaw = cs.letterSpacing;
+    const letterSpacing = (lsRaw && lsRaw !== 'normal') ? parseFloat(lsRaw) : 0;
+
+    const targets = [];
+    const step = fxW < 640 ? 2 : 3;
+    const off = document.createElement('canvas');
+    const octx = off.getContext('2d', { willReadFrequently: true });
+    const fontStr = `${fontWeight} ${fontSize}px ${fontFamily}`;
+
+    spans.forEach((sp, lineIdx) => {
+      const text = (sp.textContent || '').trim();
+      const rect = sp.getBoundingClientRect();
+      if (!text || rect.width < 10 || rect.height < 10) return;
+
+      const pad = Math.ceil(fontSize * 0.45);
+      const cw = Math.ceil(rect.width + pad * 2);
+      const ch = Math.ceil(rect.height + pad * 2);
+      off.width = cw;
+      off.height = ch;
+      octx.clearRect(0, 0, cw, ch);
+      octx.font = fontStr;
+      octx.fillStyle = '#ffffff';
+      octx.textBaseline = 'alphabetic';
+
+      // Draw character-by-character so letter-spacing matches CSS identically across Safari/Chrome/Firefox
+      let totalW = 0;
+      const chars = [...text];
+      const charWidths = chars.map(chStr => octx.measureText(chStr).width);
+      for (let i = 0; i < charWidths.length; i++) {
+        totalW += charWidths[i] + (i < charWidths.length - 1 ? letterSpacing : 0);
+      }
+
+      // Use exact font-box metrics (fontBoundingBoxAscent/Descent) so descenders like 'у' never shift the line up
+      const m = octx.measureText(text);
+      const fAsc = (typeof m.fontBoundingBoxAscent === 'number' && m.fontBoundingBoxAscent > 0)
+        ? m.fontBoundingBoxAscent
+        : fontSize * 0.88;
+      const fDesc = (typeof m.fontBoundingBoxDescent === 'number' && m.fontBoundingBoxDescent > 0)
+        ? m.fontBoundingBoxDescent
+        : fontSize * 0.24;
+      const halfLeading = (rect.height - (fAsc + fDesc)) * 0.5;
+      const baseY = pad + halfLeading + fAsc;
+
+      // Draw at exact left origin (CSS aligns inline-block span text to rect.left)
+      let cursorX = pad + Math.max(0, (rect.width - totalW) * 0.5);
+      for (let i = 0; i < chars.length; i++) {
+        octx.fillText(chars[i], cursorX, baseY);
+        cursorX += charWidths[i] + letterSpacing;
+      }
+
+      const data = octx.getImageData(0, 0, cw, ch).data;
+      const offX = rect.left - pad;
+      const offY = rect.top - pad;
+      const jitter = step * 0.32;
+
+      for (let y = 0; y < ch; y += step) {
+        const row = y * cw * 4;
+        for (let x = 0; x < cw; x += step) {
+          if (data[row + x * 4 + 3] > 125) {
+            const tx = x + offX + (Math.random() - 0.5) * jitter;
+            const ty = y + offY + (Math.random() - 0.5) * jitter;
+            const normX = (tx - rect.left) / Math.max(1, rect.width);
+            targets.push(tx, ty, normX, lineIdx);
+          }
+        }
+      }
+    });
+
+    // Cap particle density gracefully to ~1650 max for guaranteed 120fps on every GPU
+    const count = targets.length / 4;
+    if (count > 1650) {
+      const stride = Math.ceil(count / 1500);
+      const slim = [];
+      for (let i = 0; i < count; i += stride) {
+        slim.push(targets[i * 4], targets[i * 4 + 1], targets[i * 4 + 2], targets[i * 4 + 3]);
+      }
+      return slim;
+    }
+    return targets;
+  }
+
+  // Intro state machine
+  let introState = null; // null when idle
+  let warpBurst = null;  // Variant B interactive burst
+
+  // Timing constants (seconds)
+  const T_CHARGE = 0.72;     // 0.00 -> 0.72: orb charges & fractures in dark void
+  const T_ASSEMBLE = 1.66;   // 0.72 -> 1.66: detonation + magnetic pull into letters
+  const T_END = 2.04;        // 1.66 -> 2.04: crisp vector handoff & cleanup
+
+  function buildIntroParticles(targets) {
+    const letterN = targets.length / 4;
+    const sparkN = fxW < 640 ? 150 : 240;
+    const total = letterN + sparkN;
+    const cx = fxW * 0.5;
+    const cy = fxH * 0.5;
+    const maxR = Math.hypot(fxW, fxH) * 0.52;
+
+    const p = {
+      n: total,
+      letterN,
+      ox: new Float32Array(total),
+      oy: new Float32Array(total),
+      bx: new Float32Array(total), // peak burst position (after explosion)
+      by: new Float32Array(total),
+      mx: new Float32Array(total), // curved bezier control point toward letter
+      my: new Float32Array(total),
+      tx: new Float32Array(total), // final target on letter (or drift end)
+      ty: new Float32Array(total),
+      px: new Float32Array(total), // previous x for comet trail
+      py: new Float32Array(total),
+      delay: new Float32Array(total),
+      size: new Float32Array(total),
+      tone: new Float32Array(total)
+    };
+
+    for (let i = 0; i < total; i++) {
+      const isLetter = i < letterN;
+      const a0 = Math.random() * Math.PI * 2;
+      const r0 = Math.random() * 26;
+      const ox = cx + Math.cos(a0) * r0;
+      const oy = cy + Math.sin(a0) * r0;
+      p.ox[i] = ox;
+      p.oy[i] = oy;
+      p.px[i] = ox;
+      p.py[i] = oy;
+
+      if (isLetter) {
+        const tx = targets[i * 4];
+        const ty = targets[i * 4 + 1];
+        const normX = targets[i * 4 + 2];
+        const lineIdx = targets[i * 4 + 3];
+
+        // Explosive spherical burst angle (wide full-screen scatter with slight bias so trails cross dramatically)
+        const toTargetAng = Math.atan2(ty - cy, tx - cx);
+        const burstAng = toTargetAng + (Math.random() - 0.5) * 2.45;
+        const burstDist = maxR * (0.24 + Math.random() * 0.62);
+        const bx = cx + Math.cos(burstAng) * burstDist;
+        const by = cy + Math.sin(burstAng) * burstDist;
+
+        // Swirl control point perpendicular to path for organic magnetic vortex arc
+        const dx = tx - bx, dy = ty - by;
+        const swirl = (Math.random() > 0.5 ? 1 : -1) * (0.18 + Math.random() * 0.28);
+        p.bx[i] = bx;
+        p.by[i] = by;
+        p.mx[i] = (bx + tx) * 0.5 - dy * swirl;
+        p.my[i] = (by + ty) * 0.5 + dx * swirl;
+        p.tx[i] = tx;
+        p.ty[i] = ty;
+        // Organic non-uniform wave: left-to-right + line 1 slightly before line 2
+        p.delay[i] = normX * 0.16 + lineIdx * 0.055 + Math.random() * 0.06;
+        p.size[i] = fxW < 640 ? (1.15 + Math.random() * 0.45) : (1.55 + Math.random() * 0.75);
+        p.tone[i] = Math.random();
+      } else {
+        // Ambient explosion embers drifting outward into the cosmos
+        const ang = Math.random() * Math.PI * 2;
+        const d1 = maxR * (0.45 + Math.random() * 0.85);
+        p.bx[i] = cx + Math.cos(ang) * d1;
+        p.by[i] = cy + Math.sin(ang) * d1;
+        p.tx[i] = cx + Math.cos(ang + (Math.random() - 0.5) * 0.35) * (d1 * 1.45);
+        p.ty[i] = cy + Math.sin(ang + (Math.random() - 0.5) * 0.35) * (d1 * 1.45);
+        p.delay[i] = Math.random() * 0.08;
+        p.size[i] = 1.1 + Math.random() * 2.2;
+        p.tone[i] = Math.random();
+      }
+    }
+
+    // Inward charging plasma filaments (phase 1)
+    const filaments = [];
+    for (let i = 0; i < 40; i++) {
+      filaments.push({
+        ang: (i / 40) * Math.PI * 2 + (Math.random() - 0.5) * 0.14,
+        rStart: Math.min(fxW, fxH) * (0.28 + Math.random() * 0.30),
+        speed: 0.85 + Math.random() * 0.55,
+        phase: Math.random(),
+        hot: Math.random() > 0.35
+      });
+    }
+    p.filaments = filaments;
+
+    // Volumetric detonation light rays (phase 2)
+    const rays = [];
+    for (let i = 0; i < 20; i++) {
+      rays.push({
+        ang: (i / 20) * Math.PI * 2 + (Math.random() - 0.5) * 0.18,
+        len: maxR * (0.55 + Math.random() * 0.65),
+        w: 1.2 + Math.random() * 2.8
+      });
+    }
+    p.rays = rays;
+    return p;
+  }
+
+  let skipBound = false;
+  function bindIntroSkip() {
+    if (skipBound) return;
+    skipBound = true;
+    const onSkip = (e) => {
+      if (!introState || introState.skipping) return;
+      if (e.type === 'keydown' && ['Shift', 'Meta', 'Control', 'Alt'].includes(e.key)) return;
+      if (e.target && e.target.closest && e.target.closest('#introReplay')) return;
+      skipIntro();
+    };
+    window._introSkipHandler = onSkip;
+    addEventListener('pointerdown', onSkip, { passive: true });
+    addEventListener('wheel', onSkip, { passive: true });
+    addEventListener('keydown', onSkip);
+  }
+  function unbindIntroSkip() {
+    if (!skipBound || !window._introSkipHandler) return;
+    const h = window._introSkipHandler;
+    removeEventListener('pointerdown', h);
+    removeEventListener('wheel', h);
+    removeEventListener('keydown', h);
+    skipBound = false;
+  }
+
+  function finishIntroCleanly() {
+    introState = null;
+    unbindIntroSkip();
+    orbFX.introMix = 0;
+    orbFX.crack = 0;
+    orbFX.explode = 0;
+    orbFX.ringScatter = 0;
+    // Keep 'intro-done' permanently so base CSS entrance @keyframes never replay & flicker
+    document.body.classList.add('intro-done');
+    document.body.classList.remove(
+      'intro-active', 'intro-hold', 'intro-scrim-out',
+      'intro-orb-back', 'intro-title-in', 'intro-rest-in', 'intro-skip'
+    );
+    if (introHint) { introHint.classList.remove('on'); introHint.style.display = 'none'; }
+    if (fxCanvas && !warpBurst) {
+      fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+      fxCanvas.style.display = 'none';
+    }
+  }
+
+  function skipIntro() {
+    if (!introState) return;
+    introState.skipping = true;
+    unbindIntroSkip();
+    document.body.classList.add('intro-skip', 'intro-scrim-out', 'intro-orb-back', 'intro-title-in', 'intro-rest-in');
+    if (introHint) introHint.classList.remove('on');
+    orbFX.crack = 0;
+    orbFX.explode = 0;
+    orbFX.ringScatter = 0;
+    pulseEnergy = Math.max(pulseEnergy, 0.7);
+    setTimeout(finishIntroCleanly, 210);
+  }
+
+  function startIntro(isReplay = false) {
+    if (reduce || !fxCtx) return;
+    if (isReplay) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      scrollP = 0;
+    }
+    resizeFx();
+    document.body.classList.add('intro-active', 'intro-hold');
+    document.body.classList.remove('intro-done', 'intro-scrim-out', 'intro-orb-back', 'intro-title-in', 'intro-rest-in', 'intro-skip');
+    if (fxCanvas) fxCanvas.style.display = 'block';
+    if (introHint) {
+      introHint.style.display = 'block';
+      introHint.classList.remove('on');
+      requestAnimationFrame(() => { if (introState && !introState.detonated) introHint.classList.add('on'); });
+    }
+
+    orbFX.introMix = 1;
+    orbFX.crack = 0;
+    orbFX.explode = 0;
+    orbFX.ringScatter = 0;
+
+    // Wait briefly for Unbounded webfont (hard 260ms timeout so intro never stalls)
+    const fontReady = (document.fonts && document.fonts.ready)
+      ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 260))])
+      : Promise.resolve();
+
+    fontReady.then(() => {
+      const targets = sampleHeroTitleTargets();
+      const particles = buildIntroParticles(targets);
+      introState = {
+        start: performance.now(),
+        particles,
+        detonated: false,
+        orbDropped: false,
+        titleRevealed: false,
+        restRevealed: false,
+        skipping: false
+      };
+      bindIntroSkip();
+    });
+  }
+
+  function renderIntroFX(nowMs) {
+    if (!introState || !fxCtx) return;
+    const elapsed = (nowMs - introState.start) * 0.001;
+    if (introState.skipping) {
+      orbFX.introMix *= 0.82;
+      fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+      return;
+    }
+
+    const p = introState.particles;
+    const cx = fxW * 0.5;
+    const cy = fxH * 0.5;
+
+    fxCtx.setTransform(fxDpr, 0, 0, fxDpr, 0, 0);
+    fxCtx.clearRect(0, 0, fxW, fxH);
+
+    // PHASE 1: Charge & Fracture (0 -> T_CHARGE)
+    if (elapsed < T_CHARGE) {
+      const k = elapsed / T_CHARGE;
+      const ck = easeInQuad(k);
+      orbFX.introMix = 1.0;
+      orbFX.crack = ck;
+      orbFX.explode = 0;
+      orbFX.ringScatter = 0;
+
+      // Ambient hot ember core glow behind/around 3D orb
+      fxCtx.globalCompositeOperation = 'lighter';
+      const glowR = (95 + ck * 160);
+      const g = fxCtx.createRadialGradient(cx, cy, 4, cx, cy, glowR);
+      g.addColorStop(0, `rgba(255, 240, 220, ${(0.08 + ck * 0.36).toFixed(3)})`);
+      g.addColorStop(0.35, `rgba(255, 106, 43, ${(0.06 + ck * 0.28).toFixed(3)})`);
+      g.addColorStop(1, 'rgba(199, 75, 122, 0)');
+      fxCtx.fillStyle = g;
+      fxCtx.beginPath();
+      fxCtx.arc(cx, cy, glowR, 0, Math.PI * 2);
+      fxCtx.fill();
+
+      // Inward-rushing plasma energy filaments feeding the core
+      const fils = p.filaments;
+      fxCtx.lineCap = 'round';
+      for (let i = 0; i < fils.length; i++) {
+        const f = fils[i];
+        const prog = (f.phase + elapsed * f.speed * (0.9 + ck * 1.4)) % 1;
+        const rHead = f.rStart * (1 - easeInQuad(prog));
+        const rTail = rHead + 28 + ck * 44;
+        const ang = f.ang + (1 - prog) * 0.42;
+        const x1 = cx + Math.cos(ang) * rHead;
+        const y1 = cy + Math.sin(ang) * rHead;
+        const x2 = cx + Math.cos(ang + 0.08) * rTail;
+        const y2 = cy + Math.sin(ang + 0.08) * rTail;
+        const alpha = Math.sin(prog * Math.PI) * (0.28 + ck * 0.55);
+        fxCtx.strokeStyle = f.hot
+          ? `rgba(255, 138, 72, ${alpha.toFixed(3)})`
+          : `rgba(244, 238, 232, ${(alpha * 0.7).toFixed(3)})`;
+        fxCtx.lineWidth = 1.1 + ck * 1.1;
+        fxCtx.beginPath();
+        fxCtx.moveTo(x1, y1);
+        fxCtx.lineTo(x2, y2);
+        fxCtx.stroke();
+      }
+      fxCtx.globalCompositeOperation = 'source-over';
+      return;
+    }
+
+    // DETONATION TRIGGER (exact beat at T_CHARGE)
+    if (!introState.detonated) {
+      introState.detonated = true;
+      pulseEnergy = 1.85;
+      orbFX.explode = 1.0;
+      orbFX.ringScatter = 1.0;
+      document.body.classList.add('intro-scrim-out');
+      if (introHint) introHint.classList.remove('on');
+    }
+
+    const post = elapsed - T_CHARGE; // seconds since blast
+
+    // Smoothly glide WebGL 3D orb from center into resting hero corner
+    const glideP = Math.min(1, Math.max(0, (post - 0.06) / 0.86));
+    orbFX.introMix = 1 - easeOutQuint(glideP);
+    orbFX.crack = Math.max(0, 1 - post * 2.8);
+    orbFX.explode = Math.max(0, Math.exp(-post * 5.2));
+    orbFX.ringScatter = Math.max(0, Math.exp(-post * 3.1));
+
+    // Drop orb z-index behind <main> once scrim is mostly transparent
+    if (!introState.orbDropped && post > 0.34) {
+      introState.orbDropped = true;
+      document.body.classList.add('intro-orb-back');
+    }
+    // Reveal support hero elements (portrait, role tag, lead, meta, stats) in tight cascade
+    if (!introState.restRevealed && post > 0.42) {
+      introState.restRevealed = true;
+      document.body.classList.add('intro-rest-in');
+    }
+    // Reveal real crisp vector <h1> directly underneath assembled particle letters (zero dip)
+    if (!introState.titleRevealed && elapsed >= T_ASSEMBLE - 0.14) {
+      introState.titleRevealed = true;
+      document.body.classList.add('intro-title-in');
+    }
+
+    // Detonation Flash + Dual Shockwave Rings + Volumetric Fracture Rays (first 0.45s after blast)
+    if (post < 0.52) {
+      fxCtx.globalCompositeOperation = 'lighter';
+      const flashA = Math.max(0, 1 - post / 0.28);
+      if (flashA > 0.01) {
+        const fR = Math.max(fxW, fxH) * (0.14 + easeOutCubic(post / 0.28) * 0.55);
+        const fg = fxCtx.createRadialGradient(cx, cy, 0, cx, cy, fR);
+        fg.addColorStop(0, `rgba(255, 248, 236, ${(flashA * 0.92).toFixed(3)})`);
+        fg.addColorStop(0.28, `rgba(255, 118, 52, ${(flashA * 0.58).toFixed(3)})`);
+        fg.addColorStop(0.68, `rgba(199, 75, 122, ${(flashA * 0.22).toFixed(3)})`);
+        fg.addColorStop(1, 'rgba(17, 13, 20, 0)');
+        fxCtx.fillStyle = fg;
+        fxCtx.fillRect(0, 0, fxW, fxH);
+      }
+
+      // Shockwave rings
+      const rp = easeOutCubic(Math.min(1, post / 0.48));
+      const maxRingR = Math.hypot(fxW, fxH) * 0.62;
+      const ringAlpha = Math.max(0, 1 - post / 0.48);
+      fxCtx.strokeStyle = `rgba(255, 122, 58, ${(ringAlpha * 0.68).toFixed(3)})`;
+      fxCtx.lineWidth = Math.max(0.8, (1 - rp) * 6.5);
+      fxCtx.beginPath();
+      fxCtx.arc(cx, cy, 24 + rp * maxRingR, 0, Math.PI * 2);
+      fxCtx.stroke();
+
+      const rp2 = easeOutCubic(Math.min(1, Math.max(0, (post - 0.04) / 0.42)));
+      fxCtx.strokeStyle = `rgba(244, 238, 232, ${(ringAlpha * 0.44).toFixed(3)})`;
+      fxCtx.lineWidth = Math.max(0.6, (1 - rp2) * 3.2);
+      fxCtx.beginPath();
+      fxCtx.arc(cx, cy, 12 + rp2 * maxRingR * 0.82, 0, Math.PI * 2);
+      fxCtx.stroke();
+
+      // Volumetric light rays
+      const rayAlpha = Math.max(0, 1 - post / 0.34);
+      if (rayAlpha > 0.01) {
+        const rays = p.rays;
+        for (let i = 0; i < rays.length; i++) {
+          const r = rays[i];
+          const len = r.len * easeOutCubic(Math.min(1, post / 0.22));
+          fxCtx.strokeStyle = `rgba(255, 204, 158, ${(rayAlpha * 0.42).toFixed(3)})`;
+          fxCtx.lineWidth = r.w * rayAlpha;
+          fxCtx.beginPath();
+          fxCtx.moveTo(cx + Math.cos(r.ang) * 14, cy + Math.sin(r.ang) * 14);
+          fxCtx.lineTo(cx + Math.cos(r.ang) * len, cy + Math.sin(r.ang) * len);
+          fxCtx.stroke();
+        }
+      }
+      fxCtx.globalCompositeOperation = 'source-over';
+    }
+
+    // PARTICLE EXPLOSION → MAGNETIC LETTER ASSEMBLY
+    const fadeOutP = elapsed > T_ASSEMBLE ? Math.min(1, (elapsed - T_ASSEMBLE) / (T_END - T_ASSEMBLE)) : 0;
+    const globalAlpha = 1 - easeInOutCubic(fadeOutP);
+    if (globalAlpha <= 0.005 || elapsed >= T_END) {
+      finishIntroCleanly();
+      return;
+    }
+
+    const burstDur = 0.22;   // explosive outward blast duration
+    const gatherDur = 0.68;  // magnetic Bezier flight into letter pixels
+
+    fxCtx.globalCompositeOperation = fadeOutP > 0.15 ? 'source-over' : 'lighter';
+    fxCtx.lineCap = 'round';
+
+    for (let i = 0; i < p.n; i++) {
+      const isLetter = i < p.letterN;
+      const d = p.delay[i];
+      let x, y, alpha = globalAlpha, cool = 0;
+
+      if (isLetter) {
+        if (post < burstDur) {
+          // Explosive outward radial burst
+          const bp = easeOutQuint(Math.min(1, post / burstDur));
+          x = p.ox[i] + (p.bx[i] - p.ox[i]) * bp;
+          y = p.oy[i] + (p.by[i] - p.oy[i]) * bp;
+          cool = 0;
+        } else {
+          // Curved magnetic flight straight into exact letter glyph coordinate
+          const gp = Math.min(1, Math.max(0, (post - burstDur - d * 0.55) / (gatherDur - d * 0.25)));
+          const e = easeInOutCubic(gp);
+          const inv = 1 - e;
+          x = inv * inv * p.bx[i] + 2 * inv * e * p.mx[i] + e * e * p.tx[i];
+          y = inv * inv * p.by[i] + 2 * inv * e * p.my[i] + e * e * p.ty[i];
+          cool = Math.min(1, Math.max(0, (gp - 0.35) / 0.65));
+        }
+      } else {
+        // Ambient spark debris drifting outward and fading out
+        const spP = Math.min(1, post / 1.15);
+        const e = easeOutCubic(spP);
+        x = p.ox[i] + (p.tx[i] - p.ox[i]) * e;
+        y = p.oy[i] + (p.ty[i] - p.oy[i]) * e;
+        alpha = globalAlpha * Math.max(0, 1 - spP * 1.15);
+      }
+
+      if (alpha <= 0.015) {
+        p.px[i] = x; p.py[i] = y;
+        continue;
+      }
+
+      // Color cools from incandescent white/ember (#ff6a2b) into crisp ivory (#f4eee8) as letters lock in
+      let r, g, b;
+      const tone = p.tone[i];
+      if (!isLetter) {
+        r = 255; g = tone > 0.5 ? 128 : 196; b = tone > 0.5 ? 64 : 150;
+      } else if (cool < 0.5) {
+        const k = cool * 2;
+        if (tone < 0.28) { r = 255; g = 236 - k * 24; b = 210 - k * 40; }
+        else if (tone < 0.78) { r = 255; g = 106 + k * 76; b = 43 + k * 90; }
+        else { r = 216 + k * 34; g = 82 + k * 96; b = 128 + k * 54; }
+      } else {
+        const k = (cool - 0.5) * 2;
+        r = 255 - k * 11;
+        g = 182 + k * 56;
+        b = 133 + k * 99;
+      }
+
+      const dx = x - p.px[i];
+      const dy = y - p.py[i];
+      const speedSq = dx * dx + dy * dy;
+      const sz = isLetter ? (p.size[i] * (1.28 - cool * 0.28)) : p.size[i];
+
+      if (speedSq > 4.0 && fadeOutP < 0.12) {
+        // Luminous velocity comet streak during burst & magnetic sweep
+        fxCtx.strokeStyle = `rgba(${r | 0},${g | 0},${b | 0},${(alpha * 0.84).toFixed(3)})`;
+        fxCtx.lineWidth = sz;
+        fxCtx.beginPath();
+        fxCtx.moveTo(p.px[i], p.py[i]);
+        fxCtx.lineTo(x, y);
+        fxCtx.stroke();
+      } else {
+        // Smooth circular ember/ivory particle dot locked onto exact glyph stroke
+        fxCtx.fillStyle = `rgba(${r | 0},${g | 0},${b | 0},${(alpha * 0.95).toFixed(3)})`;
+        fxCtx.beginPath();
+        fxCtx.arc(x, y, sz * 0.62, 0, Math.PI * 2);
+        fxCtx.fill();
+      }
+
+      p.px[i] = x;
+      p.py[i] = y;
+    }
+    fxCtx.globalCompositeOperation = 'source-over';
+  }
+
+  // Variant B: Interactive Hold-to-Ignite Warp burst from live 3D orb coordinates
+  function triggerWarpBurst(nextMode) {
+    if (reduce || !fxCtx) return;
+    resizeFx();
+    const ox = orbFX.screenX * fxW;
+    const oy = orbFX.screenY * fxH;
+    const count = fxW < 640 ? 110 : 185;
+    const pts = [];
+    const palette = nextMode === 1 ? [86, 194, 255] : (nextMode === 2 ? [199, 75, 122] : [255, 106, 43]);
+    for (let i = 0; i < count; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const dist = 90 + Math.random() * Math.min(fxW, fxH) * 0.42;
+      pts.push({
+        ang, dist,
+        sz: 1.3 + Math.random() * 2.4,
+        hot: Math.random() > 0.45
+      });
+    }
+    warpBurst = { start: performance.now(), ox, oy, pts, col: palette };
+    fxCanvas.style.display = 'block';
+    orbFX.explode = 1.0;
+    orbFX.ringScatter = 1.0;
+    pulseEnergy = 1.85;
+  }
+
+  function renderWarpBurst(nowMs) {
+    if (!warpBurst || !fxCtx || introState) return;
+    const dt = (nowMs - warpBurst.start) * 0.001;
+    const dur = 0.68;
+    if (dt >= dur) {
+      warpBurst = null;
+      orbFX.explode = 0;
+      orbFX.ringScatter = 0;
+      fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+      if (!introState) fxCanvas.style.display = 'none';
+      return;
+    }
+    orbFX.explode = Math.max(0, Math.exp(-dt * 6.5));
+    orbFX.ringScatter = Math.max(0, Math.exp(-dt * 4.2));
+
+    const p = easeOutQuint(dt / dur);
+    const alpha = 1 - dt / dur;
+    const { ox, oy, pts, col } = warpBurst;
+
+    fxCtx.setTransform(fxDpr, 0, 0, fxDpr, 0, 0);
+    fxCtx.clearRect(0, 0, fxW, fxH);
+    fxCtx.globalCompositeOperation = 'lighter';
+
+    // Core shockwave ring
+    const rRing = 18 + p * Math.min(fxW, fxH) * 0.46;
+    fxCtx.strokeStyle = `rgba(${col[0]},${col[1]},${col[2]},${(alpha * 0.72).toFixed(3)})`;
+    fxCtx.lineWidth = Math.max(0.8, alpha * 5.2);
+    fxCtx.beginPath();
+    fxCtx.arc(ox, oy, rRing, 0, Math.PI * 2);
+    fxCtx.stroke();
+
+    // Radial burst sparks
+    fxCtx.lineCap = 'round';
+    for (let i = 0; i < pts.length; i++) {
+      const sp = pts[i];
+      const r1 = sp.dist * p;
+      const r0 = Math.max(0, r1 - (1 - p) * 34);
+      const x1 = ox + Math.cos(sp.ang) * r1;
+      const y1 = oy + Math.sin(sp.ang) * r1;
+      const x0 = ox + Math.cos(sp.ang) * r0;
+      const y0 = oy + Math.sin(sp.ang) * r0;
+      fxCtx.strokeStyle = sp.hot
+        ? `rgba(${col[0]},${col[1]},${col[2]},${(alpha * 0.9).toFixed(3)})`
+        : `rgba(255, 240, 224, ${(alpha * 0.75).toFixed(3)})`;
+      fxCtx.lineWidth = sp.sz * (0.5 + alpha * 0.6);
+      fxCtx.beginPath();
+      fxCtx.moveTo(x0, y0);
+      fxCtx.lineTo(x1, y1);
+      fxCtx.stroke();
+    }
+    fxCtx.globalCompositeOperation = 'source-over';
+  }
+
+  // Variant B: Hold-to-Ignite state (works on #orbToggle AND empty hero dark background)
+  const orbToggle = document.getElementById('orbToggle');
+  const orbLabel = document.getElementById('orbLabel');
+  const orbDotColors = ['#ff6a2b', '#56c2ff', '#c74b7a'];
+  let holdActive = false;
+  let holdStart = 0;
+  let holdViaBg = false;
+  let holdTriggered = false;
+  const HOLD_MS = 650;
+  const RING_CIRC = 125.66;
+
+  function cycleOrbMode(withWarp = false) {
+    orbMode = (orbMode + 1) % orbLabels.length;
+    pulseEnergy = withWarp ? 1.85 : 1.0;
+    if (orbLabel) orbLabel.textContent = orbLabels[orbMode];
+    const dot = orbToggle ? orbToggle.querySelector('.dot') : null;
+    if (dot) dot.style.background = orbDotColors[orbMode];
+    if (withWarp) {
+      triggerWarpBurst(orbMode);
+      toast('Warp 3D: <b>' + orbLabels[orbMode] + '</b>');
+    } else {
+      toast('3D WebGL: <b>' + orbLabels[orbMode] + '</b>');
+    }
+  }
+
+  function updateHoldCharge(nowMs) {
+    if (holdActive && !introState) {
+      const c = Math.min(1, (nowMs - holdStart) / HOLD_MS);
+      orbFX.holdCharge = c;
+      if (orbToggle) orbToggle.style.setProperty('--charge', c.toFixed(3));
+      if (holdArc) holdArc.style.strokeDashoffset = String((RING_CIRC * (1 - c)).toFixed(2));
+      if (c >= 1 && !holdTriggered) {
+        holdTriggered = true;
+        holdActive = false;
+        if (orbToggle) {
+          orbToggle.classList.remove('charging');
+          orbToggle.style.setProperty('--charge', '0');
+        }
+        if (holdRing) holdRing.classList.remove('on');
+        orbFX.holdCharge = 0;
+        cycleOrbMode(true);
+      }
+    } else if (orbFX.holdCharge > 0.002) {
+      // Smooth spring release if user lets go early (100% interruptible)
+      orbFX.holdCharge *= 0.84;
+      if (orbFX.holdCharge < 0.004) orbFX.holdCharge = 0;
+      if (orbToggle) orbToggle.style.setProperty('--charge', orbFX.holdCharge.toFixed(3));
+      if (holdArc) holdArc.style.strokeDashoffset = String((RING_CIRC * (1 - orbFX.holdCharge)).toFixed(2));
+    }
+  }
+
+  function startHold(e, viaBg) {
+    if (reduce || introState) return;
+    holdActive = true;
+    holdViaBg = viaBg;
+    holdTriggered = false;
+    holdStart = performance.now();
+    if (!viaBg && orbToggle) orbToggle.classList.add('charging');
+    if (viaBg && holdRing && e) {
+      holdRing.style.transform = `translate3d(${(e.clientX - 28).toFixed(1)}px, ${(e.clientY - 28).toFixed(1)}px, 0) scale(1)`;
+      holdRing.classList.add('on');
+    }
+  }
+  function endHold(isCancel = false) {
+    if (!holdActive) return;
+    const elapsed = performance.now() - holdStart;
+    holdActive = false;
+    if (orbToggle) orbToggle.classList.remove('charging');
+    if (holdRing) holdRing.classList.remove('on');
+    // Quick tap on pill still switches mode immediately with zero lag
+    if (!holdViaBg && !holdTriggered && !isCancel && elapsed < 260) {
+      orbFX.holdCharge = 0;
+      if (orbToggle) orbToggle.style.setProperty('--charge', '0');
+      cycleOrbMode(false);
+    }
+  }
+
+  if (orbToggle) {
+    orbToggle.addEventListener('pointerdown', e => {
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+      startHold(e, false);
+    });
+    orbToggle.addEventListener('pointerup', () => endHold(false));
+    orbToggle.addEventListener('pointerleave', () => endHold(true));
+    orbToggle.addEventListener('pointercancel', () => endHold(true));
+    orbToggle.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cycleOrbMode(true); }
+    });
+  }
+
+  // Also allow holding on empty dark space in the hero section for full Hatom feel
+  const heroHeader = document.getElementById('sec-hero');
+  if (heroHeader && fine && !reduce) {
+    heroHeader.addEventListener('pointerdown', e => {
+      if (e.button !== 0 || introState) return;
+      if (e.target.closest('a, button, img, h1, p, .avail')) return;
+      startHold(e, true);
+    });
+    addEventListener('pointermove', e => {
+      if (holdActive && holdViaBg && holdRing) {
+        holdRing.style.transform = `translate3d(${(e.clientX - 28).toFixed(1)}px, ${(e.clientY - 28).toFixed(1)}px, 0) scale(1)`;
+      }
+    }, { passive: true });
+    addEventListener('pointerup', () => { if (holdViaBg) endHold(false); });
+    addEventListener('pointercancel', () => { if (holdViaBg) endHold(true); });
+  }
+
+  if (introReplayBtn) {
+    introReplayBtn.addEventListener('click', () => startIntro(true));
+  }
+
+  // Master RAF loop
   let rafId = null;
   function loop(t) {
     if (!document.hidden) {
+      updateHoldCharge(t);
       drawBg(t);
       if (renderOrb) renderOrb(t);
+      if (introState) renderIntroFX(t);
+      else if (warpBurst) renderWarpBurst(t);
     }
     rafId = requestAnimationFrame(loop);
   }
@@ -2263,19 +3516,10 @@ main > header, main > section { scroll-margin-top: 84px; }
     }
   });
 
-  // 3D Mode toggle button + pulse feedback
-  const orbToggle = document.getElementById('orbToggle');
-  const orbLabel = document.getElementById('orbLabel');
-  const orbDotColors = ['#ff6a2b', '#56c2ff', '#c74b7a'];
-  function cycleOrbMode() {
-    orbMode = (orbMode + 1) % orbLabels.length;
-    pulseEnergy = 1.0;
-    if (orbLabel) orbLabel.textContent = orbLabels[orbMode];
-    const dot = orbToggle ? orbToggle.querySelector('.dot') : null;
-    if (dot) dot.style.background = orbDotColors[orbMode];
-    toast('3D WebGL: <b>' + orbLabels[orbMode] + '</b>');
+  // Launch Hatom intro on fresh top-of-page visit (skip if deep-linked via #hash or already scrolled)
+  if (!reduce && !location.hash && window.scrollY < 40) {
+    startIntro(false);
   }
-  if (orbToggle) orbToggle.addEventListener('click', cycleOrbMode);
 
   /* =====================================================================
      3. SCROLL PROGRESS + PARALLAX + SCROLL-SYNCED FUNNEL + SIDE NAV
@@ -2620,7 +3864,8 @@ main > header, main > section { scroll-margin-top: 84px; }
     { label: 'Перейти: Навыки и образование', hint: '#sec-skills', act: () => document.getElementById('sec-skills')?.scrollIntoView({ behavior: 'smooth' }) },
     { label: 'Скопировать email (kopylov.timur@gmail.com)', hint: 'copy', act: () => copyText('kopylov.timur@gmail.com') },
     { label: 'Скопировать телефон (+7 926 310-79-89)', hint: 'copy', act: () => copyText('+7 926 310-79-89') },
-    { label: 'Переключить режим 3D WebGL-сцены', hint: 'webgl', act: () => cycleOrbMode() }
+    { label: 'Переключить режим 3D WebGL-сцены (Warp)', hint: 'webgl', act: () => cycleOrbMode(true) },
+    { label: 'Повторить стартовую анимацию (взрыв → буквы)', hint: 'intro', act: () => startIntro(true) }
   ];
 
   let filtered = commands, selIdx = 0;

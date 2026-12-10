@@ -128,12 +128,17 @@ body.intro-active #orb-canvas { z-index: 62; opacity: 1 !important; transition: 
 body.intro-scrim-out #intro-scrim { opacity: 0; }
 body.intro-orb-back #orb-canvas { z-index: 1; }
 
-/* Hold hero elements cleanly at final geometry (0 CLS) during intro */
+/* Hold hero elements cleanly at final geometry (0 CLS) during & after intro (prevents keyframe replay flicker) */
 body.intro-hold .portrait img,
 body.intro-hold .hero-role-tag,
 body.intro-hold .hero h1 .line > span,
 body.intro-hold .hero .lead,
-body.intro-hold .hero-meta { animation: none !important; }
+body.intro-hold .hero-meta,
+body.intro-done .portrait img,
+body.intro-done .hero-role-tag,
+body.intro-done .hero h1 .line > span,
+body.intro-done .hero .lead,
+body.intro-done .hero-meta { animation: none !important; }
 
 body.intro-hold #heroTitle { opacity: 0; }
 body.intro-hold .portrait { opacity: 0; transform: scale(1.06); }
@@ -146,41 +151,41 @@ body.intro-hold .fx-side { opacity: 0; }
 
 body.intro-title-in #heroTitle {
   opacity: 1;
-  transition: opacity 280ms var(--ease-out);
+  transition: opacity 240ms var(--ease-out);
 }
 body.intro-rest-in .portrait {
   opacity: 1;
   transform: scale(1);
-  transition: opacity 580ms var(--ease-out), transform 680ms var(--ease-out);
+  transition: opacity 500ms var(--ease-out), transform 580ms var(--ease-out);
 }
 body.intro-rest-in .nav {
   opacity: 1;
   transform: translate3d(0, 0, 0);
-  transition: opacity 460ms var(--ease-out) 80ms, transform 520ms var(--ease-out) 80ms;
+  transition: opacity 420ms var(--ease-out) 60ms, transform 480ms var(--ease-out) 60ms;
 }
 body.intro-rest-in .fx-side {
   opacity: 1;
-  transition: opacity 520ms var(--ease-out) 220ms;
+  transition: opacity 460ms var(--ease-out) 180ms;
 }
 body.intro-rest-in .hero-role-tag {
   opacity: 1;
   transform: translate3d(0, 0, 0);
-  transition: opacity 460ms var(--ease-out) 60ms, transform 520ms var(--ease-out) 60ms;
+  transition: opacity 420ms var(--ease-out) 40ms, transform 460ms var(--ease-out) 40ms;
 }
 body.intro-rest-in .hero .lead {
   opacity: 1;
   transform: translate3d(0, 0, 0);
-  transition: opacity 520ms var(--ease-out) 130ms, transform 580ms var(--ease-out) 130ms;
+  transition: opacity 460ms var(--ease-out) 90ms, transform 520ms var(--ease-out) 90ms;
 }
 body.intro-rest-in .hero-meta {
   opacity: 1;
   transform: translate3d(0, 0, 0);
-  transition: opacity 520ms var(--ease-out) 190ms, transform 580ms var(--ease-out) 190ms;
+  transition: opacity 460ms var(--ease-out) 140ms, transform 520ms var(--ease-out) 140ms;
 }
 body.intro-rest-in .stats-grid {
   opacity: 1;
   transform: translate3d(0, 0, 0);
-  transition: opacity 560ms var(--ease-out) 240ms, transform 620ms var(--ease-out) 240ms;
+  transition: opacity 480ms var(--ease-out) 180ms, transform 520ms var(--ease-out) 180ms;
 }
 body.intro-skip #intro-scrim,
 body.intro-skip #heroTitle,
@@ -2723,6 +2728,8 @@ main > header, main > section { scroll-margin-top: 84px; }
     orbFX.crack = 0;
     orbFX.explode = 0;
     orbFX.ringScatter = 0;
+    // Keep 'intro-done' permanently so base CSS entrance @keyframes never replay & flicker
+    document.body.classList.add('intro-done');
     document.body.classList.remove(
       'intro-active', 'intro-hold', 'intro-scrim-out',
       'intro-orb-back', 'intro-title-in', 'intro-rest-in', 'intro-skip'
@@ -2754,8 +2761,8 @@ main > header, main > section { scroll-margin-top: 84px; }
       scrollP = 0;
     }
     resizeFx();
-    document.body.classList.remove('intro-scrim-out', 'intro-orb-back', 'intro-title-in', 'intro-rest-in', 'intro-skip');
     document.body.classList.add('intro-active', 'intro-hold');
+    document.body.classList.remove('intro-done', 'intro-scrim-out', 'intro-orb-back', 'intro-title-in', 'intro-rest-in', 'intro-skip');
     if (fxCanvas) fxCanvas.style.display = 'block';
     if (introHint) {
       introHint.style.display = 'block';
@@ -2878,12 +2885,12 @@ main > header, main > section { scroll-margin-top: 84px; }
       document.body.classList.add('intro-orb-back');
     }
     // Reveal support hero elements (portrait, role tag, lead, meta, stats) in tight cascade
-    if (!introState.restRevealed && post > 0.56) {
+    if (!introState.restRevealed && post > 0.42) {
       introState.restRevealed = true;
       document.body.classList.add('intro-rest-in');
     }
-    // Reveal real crisp vector <h1> directly underneath assembled particle letters
-    if (!introState.titleRevealed && elapsed >= T_ASSEMBLE - 0.08) {
+    // Reveal real crisp vector <h1> directly underneath assembled particle letters (zero dip)
+    if (!introState.titleRevealed && elapsed >= T_ASSEMBLE - 0.14) {
       introState.titleRevealed = true;
       document.body.classList.add('intro-title-in');
     }
