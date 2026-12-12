@@ -1379,7 +1379,7 @@ main > header, main > section { scroll-margin-top: 84px; }
     </div>
     <div class="nav-links">
       <a class="nav-btn" href="https://www.linkedin.com/in/timur-kopylov/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="nav-btn" href="CV_Timur_Kopylov_Head_of_Marketing.docx" download>DOCX<span class="hide-sm"> резюме</span></a>
+      <a class="nav-btn" href="CV_Timur_Kopylov_Head_of_Marketing.pdf" target="_blank" rel="noopener">Резюме<span class="hide-sm"> (PDF)</span></a>
       <a class="nav-btn primary mag" href="https://t.me/timurkopylov" target="_blank" rel="noopener">Telegram</a>
     </div>
   </div>
@@ -1745,7 +1745,8 @@ main > header, main > section { scroll-margin-top: 84px; }
       <div class="contacts">
         <a href="https://t.me/timurkopylov" target="_blank" rel="noopener">@timurkopylov</a>
         <a href="https://www.linkedin.com/in/timur-kopylov/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="CV_Timur_Kopylov_Head_of_Marketing.docx" download>Скачать резюме (DOCX · ATS)</a>
+        <a href="CV_Timur_Kopylov_Head_of_Marketing.pdf" target="_blank" rel="noopener">Открыть резюме (PDF)</a>
+        <a href="CV_Timur_Kopylov_Head_of_Marketing_ATS.docx" download>DOCX для ATS</a>
         <span class="fx-copy" role="button" tabindex="0" title="Нажмите, чтобы скопировать">+7&nbsp;926&nbsp;310-79-89</span>
         <span class="fx-copy" role="button" tabindex="0" title="Нажмите, чтобы скопировать">kopylov.timur@gmail.com</span>
       </div>
@@ -3590,7 +3591,7 @@ main > header, main > section { scroll-margin-top: 84px; }
 
   const commands = [
     { label: 'Написать в Telegram (@timurkopylov)', hint: 'контакт', act: () => window.open('https://t.me/timurkopylov', '_blank', 'noopener') },
-    { label: 'Скачать резюме (DOCX · ATS)', hint: 'docx', act: () => { const a = document.createElement('a'); a.href = 'CV_Timur_Kopylov_Head_of_Marketing.docx'; a.download = ''; a.click(); } },
+    { label: 'Скачать резюме (DOCX · ATS)', hint: 'docx', act: () => { const a = document.createElement('a'); a.href = 'CV_Timur_Kopylov_Head_of_Marketing_ATS.docx'; a.download = ''; a.click(); } },
     { label: 'Открыть профиль LinkedIn', hint: 'linkedin', act: () => window.open('https://www.linkedin.com/in/timur-kopylov/', '_blank', 'noopener') },
     { label: 'Перейти: AI & Ops и вайбкодинг', hint: '#sec-ai', act: () => document.getElementById('sec-ai')?.scrollIntoView({ behavior: 'smooth' }) },
     { label: 'Перейти: Кейсы и результаты', hint: '#sec-cases', act: () => document.getElementById('sec-cases')?.scrollIntoView({ behavior: 'smooth' }) },
