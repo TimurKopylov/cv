@@ -619,5 +619,77 @@ addEventListener('scroll', () => {
   setTimeout(() => c.classList.add('on'), 100);
 })();
 </script>
+<script>
+  /* =====================================================================
+     RUSSIAN TYPOGRAPHER — non-breaking prepositions, conjunctions, particles,
+     dashes, arrows, and numeric units at every viewport & dynamic update.
+     ===================================================================== */
+  (function initRuTypographer() {
+    const NBSP = '\u00A0';
+    const WJ = '\u2060';
+    const PREPS = 'в|во|к|ко|с|со|у|о|об|обо|и|а|но|на|по|за|из|изо|от|ото|до|не|ни|да|ну|то|под|подо|над|надо|при|про|для|без|безо|вне|пред|чрез|через|перед|между|или|как|что|где|кто|чем|из-за|из-под|им\\.|№';
+    const PREP_RE = new RegExp('(^|[\\s(\\[«"—–\\-/])(' + PREPS + ')[ ]+(?=\\S)', 'gi');
+    const PREP_END_RE = new RegExp('(^|[\\s(\\[«"—–\\-/])(' + PREPS + ')[ ]+$', 'i');
+    const POST_RE = /(\S)[ ]+(же|бы|ли)(?=[\s.,;:!?)»"\]/]|$)/gi;
+    const DASH_RE = /(\S)[ ]+([—→])[ ]+/g;
+    const RANGE_RE = /([A-Za-zА-Яа-яЁё0-9])–([A-Za-zА-Яа-яЁё0-9])/g;
+    const THOU_RE = /(\d)[ ](\d{3})(?!\d)/g;
+    const UNIT_RE = /(\d+[+,–\-\u2060\d]*%?)[ ]+(млн|тыс\.?|₽|\$|чел\.?|ч\/мес|ч|мин\.?|сек\.?|стр\.?|дн\.?|мес\.?|лет|года|год|раза|раз|тап|нед\.?)(?=[\s.,;:!?)»"/\]]|$)/gi;
+    const CUR_RE = /(млн|тыс\.?)[ ]+(₽|\$)/g;
+    const SIGN_RE = /([+−×~>])[ ]+(\d)/g;
+    const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'CODE', 'PRE', 'TEXTAREA', 'KBD', 'SVG']);
+    const INLINE_TAGS = new Set(['SPAN', 'STRONG', 'B', 'EM', 'I', 'A', 'SMALL', 'MARK']);
+
+    function fixStr(str) {
+      let t = str;
+      t = t.replace(RANGE_RE, '$1' + WJ + '–' + WJ + '$2');
+      t = t.replace(THOU_RE, '$1' + NBSP + '$2');
+      t = t.replace(UNIT_RE, '$1' + NBSP + '$2');
+      t = t.replace(CUR_RE, '$1' + NBSP + '$2');
+      t = t.replace(SIGN_RE, '$1' + NBSP + '$2');
+      t = t.replace(DASH_RE, '$1' + NBSP + '$2 ');
+      t = t.replace(POST_RE, '$1' + NBSP + '$2');
+      for (let i = 0; i < 3; i++) {
+        const nt = t.replace(PREP_RE, '$1$2' + NBSP);
+        if (nt === t) break;
+        t = nt;
+      }
+      return t;
+    }
+
+    function applyTypo(root) {
+      if (!root) return;
+      const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = w.nextNode())) {
+        const p = node.parentElement;
+        if (!p || SKIP_TAGS.has(p.tagName) || p.closest('script,style,code,pre,svg')) continue;
+        const orig = node.nodeValue;
+        if (!orig || !orig.includes(' ')) continue;
+        let next = fixStr(orig);
+        // Also bind trailing preposition when immediately followed by inline element (e.g. "на <span class='num'>40+ млн ₽</span>")
+        if (node.nextSibling && node.nextSibling.nodeType === 1 && INLINE_TAGS.has(node.nextSibling.tagName)) {
+          next = next.replace(PREP_END_RE, '$1$2' + NBSP);
+        }
+        if (next !== orig) node.nodeValue = next;
+      }
+    }
+
+    window.__applyRuTypo = applyTypo;
+    applyTypo(document.body);
+
+    // Keep dynamically swapped text (tabs, modals, toasts) typographically clean too
+    let scheduled = false;
+    const obs = new MutationObserver(() => {
+      if (scheduled) return;
+      scheduled = true;
+      requestAnimationFrame(() => {
+        scheduled = false;
+        applyTypo(document.body);
+      });
+    });
+    obs.observe(document.body, { subtree: true, childList: true, characterData: true });
+  })();
+</script>
 </body>
 </html>

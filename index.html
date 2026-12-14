@@ -335,16 +335,16 @@ main > header, main > section { scroll-margin-top: 84px; }
   to { opacity: 1; transform: scale(1); }
 }
 
-.hero { padding-top: clamp(98px, 12.5vh, 136px); padding-bottom: 36px; position: relative; }
+.hero { padding-top: clamp(76px, 8.8vh, 104px); padding-bottom: clamp(14px, 2.2vh, 24px); position: relative; }
 .hero-grid > *, .thesis-grid > *, .case > *, .job > *, .outro-grid > * { min-width: 0; }
 .hero-grid {
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: clamp(24px, 4.5vw, 64px);
-  align-items: end;
+  gap: clamp(22px, 3.2vw, 44px);
+  align-items: center;
 }
 .portrait {
-  width: clamp(148px, 18vw, 236px);
+  width: clamp(190px, 20.5vw, 266px);
   aspect-ratio: 4 / 5;
   border-radius: 22px;
   overflow: hidden;
@@ -357,6 +357,7 @@ main > header, main > section { scroll-margin-top: 84px; }
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 50% 24%;
   display: block;
   filter: saturate(0.92) contrast(1.04);
   animation: portraitSettle 820ms var(--ease-out) both;
@@ -369,18 +370,18 @@ main > header, main > section { scroll-margin-top: 84px; }
   pointer-events: none;
 }
 .hero-role-tag {
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 500;
   color: var(--ember-soft);
-  margin: 0 0 12px;
+  margin: 0 0 9px;
   letter-spacing: 0.01em;
   animation: heroRise 560ms var(--ease-out) 60ms both;
 }
 .hero h1 {
   font-family: var(--display);
   font-weight: 800;
-  font-size: clamp(40px, 7.4vw, 94px);
-  line-height: 0.94;
+  font-size: clamp(36px, min(6.2vw, 9.8vh), 80px);
+  line-height: 0.93;
   letter-spacing: -0.03em;
   margin: 0;
 }
@@ -396,10 +397,10 @@ main > header, main > section { scroll-margin-top: 84px; }
 }
 .hero h1 .line:nth-child(2) > span { animation-delay: 90ms; }
 .hero .lead {
-  margin: 22px 0 0;
-  font-size: clamp(17px, 1.8vw, 20px);
-  line-height: 1.5;
-  max-width: 45ch;
+  margin: clamp(13px, 2vh, 18px) 0 0;
+  font-size: clamp(15.5px, 1.45vw, 18px);
+  line-height: 1.46;
+  max-width: 47ch;
   color: var(--soft);
   animation: heroRise 640ms var(--ease-out) 180ms both;
 }
@@ -408,21 +409,21 @@ main > header, main > section { scroll-margin-top: 84px; }
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 9px;
-  margin-top: 22px;
+  gap: 7px 8px;
+  margin-top: clamp(13px, 2vh, 18px);
   animation: heroRise 640ms var(--ease-out) 260ms both;
 }
 .avail {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-size: 13.5px;
+  gap: 7px;
+  font-size: 12px;
   font-weight: 500;
   color: var(--ink);
   border: 1px solid var(--line);
   background: var(--surface-glass);
   backdrop-filter: blur(8px);
-  padding: 8px 13px;
+  padding: 6px 10.5px;
   border-radius: 999px;
 }
 .avail i {
@@ -446,12 +447,12 @@ main > header, main > section { scroll-margin-top: 84px; }
   align-items: center;
   gap: 7px;
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: 11px;
   color: var(--soft);
   border: 1px solid var(--line);
   background: rgba(17, 13, 20, 0.62);
   backdrop-filter: blur(8px);
-  padding: 8px 12px;
+  padding: 6px 9.5px;
   border-radius: 999px;
   cursor: pointer;
   user-select: none;
@@ -485,17 +486,17 @@ main > header, main > section { scroll-margin-top: 84px; }
 .intro-replay-pill:hover { border-color: var(--ember-soft); color: var(--ember-soft); }
 
 /* Stats */
-.stats { padding-block: 16px 88px; }
+.stats { padding-block: clamp(6px, 1.2vh, 14px) 76px; }
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
-  background: rgba(17, 13, 20, 0.36);
+  background: rgba(17, 13, 20, 0.38);
   backdrop-filter: blur(6px);
 }
 .stat {
-  padding: 24px 18px;
+  padding: clamp(14px, 2vh, 21px) 16px;
   position: relative;
   overflow: hidden;
 }
@@ -504,7 +505,7 @@ main > header, main > section { scroll-margin-top: 84px; }
   display: block;
   font-family: var(--display);
   font-weight: 600;
-  font-size: clamp(22px, 2.5vw, 35px);
+  font-size: clamp(21px, 2.3vw, 31px);
   line-height: 1.08;
   letter-spacing: -0.025em;
   font-variant-numeric: tabular-nums;
@@ -512,7 +513,7 @@ main > header, main > section { scroll-margin-top: 84px; }
   color: var(--ink);
 }
 .stat b small { font-size: 0.44em; font-weight: 400; color: var(--soft); margin-left: 0.12em; }
-.stat p { margin: 10px 0 0; color: var(--soft); font-size: 14.5px; line-height: 1.45; max-width: 24ch; }
+.stat p { margin: 7px 0 0; color: var(--soft); font-size: 13.5px; line-height: 1.38; max-width: 26ch; }
 
 /* Неразрывные числа и единицы: ~1 770% / $25–50 тыс. / 40+ млн ₽ никогда не рвутся */
 .num, .nw { white-space: nowrap; }
@@ -1398,7 +1399,7 @@ main > header, main > section { scroll-margin-top: 84px; }
         <div class="hero-meta">
           <div class="avail"><i></i>Открыт к предложениям · Удалённо · SaaS, AI, цифровые продукты, EdTech</div>
           <button type="button" class="orb-mode-pill" id="orbToggle" title="Клик — сменить режим 3D; удерживай — зарядить и взорвать сцену">
-            <span class="dot"></span><span id="orbLabel">3D: Solid + Wire</span><span class="hold-sub">· зажми</span>
+            <span class="dot" style="background:#c74b7a"></span><span id="orbLabel">3D: Pulse Grid</span><span class="hold-sub">· зажми</span>
           </button>
           <button type="button" class="orb-mode-pill intro-replay-pill" id="introReplay" title="Повторить стартовую анимацию">
             <span aria-hidden="true">↻</span><span>Интро</span>
@@ -1997,7 +1998,9 @@ main > header, main > section { scroll-margin-top: 84px; }
      2. CUSTOM ZERO-DEPENDENCY 3D WEBGL MORPHING CORE + WIREFRAME + RINGS
         + CONSTELLATION PARTICLES (100% GPU shaders, interactive mode toggle)
      ===================================================================== */
-  let orbMode = 0; // 0: Solid+Wire, 1: Wireframe Mesh, 2: Pulse Matrix
+  const orbOrder = [2, 0, 1]; // 1st: Pulse Grid, 2nd: Solid + Wire, 3rd: Wireframe
+  let orbStep = 0;
+  let orbMode = orbOrder[orbStep]; // shader uMode: 0=Solid+Wire, 1=Wireframe, 2=Pulse Grid
   const orbLabels = ['3D: Solid + Wire', '3D: Wireframe', '3D: Pulse Grid'];
   let pulseEnergy = 0;
   const orbFX = {
@@ -3129,7 +3132,8 @@ main > header, main > section { scroll-margin-top: 84px; }
   const RING_CIRC = 125.66;
 
   function cycleOrbMode(withWarp = false) {
-    orbMode = (orbMode + 1) % orbLabels.length;
+    orbStep = (orbStep + 1) % orbOrder.length;
+    orbMode = orbOrder[orbStep];
     pulseEnergy = withWarp ? 1.85 : 1.0;
     if (orbLabel) orbLabel.textContent = orbLabels[orbMode];
     const dot = orbToggle ? orbToggle.querySelector('.dot') : null;
@@ -3646,6 +3650,78 @@ main > header, main > section { scroll-margin-top: 84px; }
     else if (e.key === 'Enter') { e.preventDefault(); runCmd(selIdx); }
   });
 })();
+
+  /* =====================================================================
+     RUSSIAN TYPOGRAPHER — non-breaking prepositions, conjunctions, particles,
+     dashes, arrows, and numeric units at every viewport & dynamic update.
+     ===================================================================== */
+  (function initRuTypographer() {
+    const NBSP = '\u00A0';
+    const WJ = '\u2060';
+    const PREPS = 'в|во|к|ко|с|со|у|о|об|обо|и|а|но|на|по|за|из|изо|от|ото|до|не|ни|да|ну|то|под|подо|над|надо|при|про|для|без|безо|вне|пред|чрез|через|перед|между|или|как|что|где|кто|чем|из-за|из-под|им\\.|№';
+    const PREP_RE = new RegExp('(^|[\\s(\\[«"—–\\-/])(' + PREPS + ')[ ]+(?=\\S)', 'gi');
+    const PREP_END_RE = new RegExp('(^|[\\s(\\[«"—–\\-/])(' + PREPS + ')[ ]+$', 'i');
+    const POST_RE = /(\S)[ ]+(же|бы|ли)(?=[\s.,;:!?)»"\]/]|$)/gi;
+    const DASH_RE = /(\S)[ ]+([—→])[ ]+/g;
+    const RANGE_RE = /([A-Za-zА-Яа-яЁё0-9])–([A-Za-zА-Яа-яЁё0-9])/g;
+    const THOU_RE = /(\d)[ ](\d{3})(?!\d)/g;
+    const UNIT_RE = /(\d+[+,–\-\u2060\d]*%?)[ ]+(млн|тыс\.?|₽|\$|чел\.?|ч\/мес|ч|мин\.?|сек\.?|стр\.?|дн\.?|мес\.?|лет|года|год|раза|раз|тап|нед\.?)(?=[\s.,;:!?)»"/\]]|$)/gi;
+    const CUR_RE = /(млн|тыс\.?)[ ]+(₽|\$)/g;
+    const SIGN_RE = /([+−×~>])[ ]+(\d)/g;
+    const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'CODE', 'PRE', 'TEXTAREA', 'KBD', 'SVG']);
+    const INLINE_TAGS = new Set(['SPAN', 'STRONG', 'B', 'EM', 'I', 'A', 'SMALL', 'MARK']);
+
+    function fixStr(str) {
+      let t = str;
+      t = t.replace(RANGE_RE, '$1' + WJ + '–' + WJ + '$2');
+      t = t.replace(THOU_RE, '$1' + NBSP + '$2');
+      t = t.replace(UNIT_RE, '$1' + NBSP + '$2');
+      t = t.replace(CUR_RE, '$1' + NBSP + '$2');
+      t = t.replace(SIGN_RE, '$1' + NBSP + '$2');
+      t = t.replace(DASH_RE, '$1' + NBSP + '$2 ');
+      t = t.replace(POST_RE, '$1' + NBSP + '$2');
+      for (let i = 0; i < 3; i++) {
+        const nt = t.replace(PREP_RE, '$1$2' + NBSP);
+        if (nt === t) break;
+        t = nt;
+      }
+      return t;
+    }
+
+    function applyTypo(root) {
+      if (!root) return;
+      const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = w.nextNode())) {
+        const p = node.parentElement;
+        if (!p || SKIP_TAGS.has(p.tagName) || p.closest('script,style,code,pre,svg')) continue;
+        const orig = node.nodeValue;
+        if (!orig || !orig.includes(' ')) continue;
+        let next = fixStr(orig);
+        // Also bind trailing preposition when immediately followed by inline element (e.g. "на <span class='num'>40+ млн ₽</span>")
+        if (node.nextSibling && node.nextSibling.nodeType === 1 && INLINE_TAGS.has(node.nextSibling.tagName)) {
+          next = next.replace(PREP_END_RE, '$1$2' + NBSP);
+        }
+        if (next !== orig) node.nodeValue = next;
+      }
+    }
+
+    window.__applyRuTypo = applyTypo;
+    applyTypo(document.body);
+
+    // Keep dynamically swapped text (tabs, modals, toasts) typographically clean too
+    let scheduled = false;
+    const obs = new MutationObserver(() => {
+      if (scheduled) return;
+      scheduled = true;
+      requestAnimationFrame(() => {
+        scheduled = false;
+        applyTypo(document.body);
+      });
+    });
+    obs.observe(document.body, { subtree: true, childList: true, characterData: true });
+  })();
+
 </script>
 </body>
 </html>
