@@ -9,7 +9,7 @@
 <title>Тимур Копылов — маркетолог</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Unbounded:wght@400;800&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:dark;
@@ -22,7 +22,8 @@
   --rose:#c04d78;
   --plum:#3b2250;
   --glass:rgba(28,21,31,.55);
-  --display:'Unbounded','Golos Text',system-ui,sans-serif;
+  --display:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter','Golos Text',sans-serif;
+  --marquee:'Unbounded',sans-serif;
   --body:'Golos Text',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
 *{box-sizing:border-box}
@@ -186,7 +187,7 @@ main{position:relative;z-index:3}
 .marquee .track{display:flex;gap:12px;width:max-content;animation:mq 38s linear infinite}
 .marquee.rev .track{animation-direction:reverse;animation-duration:44s}
 .marquee span{font-size:clamp(18px,2vw,24px);padding:14px 24px;border-radius:999px;border:1px solid var(--line);background:var(--glass);white-space:nowrap}
-.marquee.rev span{font-family:var(--display);font-weight:400;background:transparent}
+.marquee.rev span{font-family:var(--marquee);font-weight:400;background:transparent}
 .marquee + .marquee{margin-top:12px}
 @keyframes mq{to{transform:translateX(-50%)}}
 
