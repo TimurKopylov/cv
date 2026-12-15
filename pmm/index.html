@@ -271,6 +271,7 @@ main > header, main > section { scroll-margin-top: 84px; }
 .mark-wrap { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
 .mark {
   font-family: var(--display);
+  font-variation-settings: var(--display-fvs);
   font-weight: 600;
   font-size: 15px;
   letter-spacing: -0.015em;
@@ -617,6 +618,7 @@ main > header, main > section { scroll-margin-top: 84px; }
   text-align: left;
   cursor: pointer;
   font-family: var(--display);
+  font-variation-settings: var(--display-fvs);
   font-weight: 600;
   font-size: clamp(21px, 2.5vw, 32px);
   line-height: 1.14;
@@ -669,6 +671,7 @@ main > header, main > section { scroll-margin-top: 84px; }
 .figbox { container-type: inline-size; min-width: 0; }
 .case .fig {
   font-family: var(--display);
+  font-variation-settings: var(--display-fvs);
   font-weight: 700;
   font-size: min(60px, 13.5cqi);
   line-height: 1.02;
@@ -688,6 +691,7 @@ main > header, main > section { scroll-margin-top: 84px; }
 }
 .case h3 {
   font-family: var(--display);
+  font-variation-settings: var(--display-fvs);
   font-weight: 600;
   font-size: clamp(20px, 2.1vw, 25px);
   line-height: 1.22;
@@ -1050,6 +1054,7 @@ main > header, main > section { scroll-margin-top: 84px; }
 }
 .outro h2 {
   font-family: var(--display);
+  font-variation-settings: var(--display-fvs);
   font-weight: 700;
   font-size: clamp(42px, 6.8vw, 92px);
   line-height: 0.98;
@@ -1359,29 +1364,6 @@ main > header, main > section { scroll-margin-top: 84px; }
   .pd-foot { margin-top: 3.4mm; padding-top: 1.8mm; border-top: 1px solid #d8d1db; display: flex; justify-content: space-between; gap: 4mm; font-size: 7.4pt; color: #6d6471; }
 }
 </style>
-<script>
-/* Temporary live display-font preview via ?font=geologica|sofia|manrope|playfair|madefor */
-(() => {
-  const q = new URLSearchParams(location.search).get('font');
-  if (!q) return;
-  const presets = {
-    geologica: { href: 'https://fonts.googleapis.com/css2?family=Geologica:wght,SHRP@500..800,100&display=swap', fam: "'Geologica', 'Golos Text', sans-serif", fvs: "'SHRP' 100", ls: '-0.03em' },
-    sofia:     { href: 'https://fonts.googleapis.com/css2?family=Sofia+Sans+Semi+Condensed:wght@600;700;800&display=swap', fam: "'Sofia Sans Semi Condensed', 'Golos Text', sans-serif", fvs: 'normal', ls: '-0.02em' },
-    manrope:   { href: 'https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap', fam: "'Manrope', 'Golos Text', sans-serif", fvs: 'normal', ls: '-0.035em' },
-    playfair:  { href: 'https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&display=swap', fam: "'Playfair Display', Georgia, serif", fvs: 'normal', ls: '-0.022em', lining: true },
-    madefor:   { href: 'https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700;800&display=swap', fam: "'Wix Madefor Display', 'Golos Text', sans-serif", fvs: 'normal', ls: '-0.03em' },
-  };
-  const p = presets[q.toLowerCase()];
-  if (!p) return;
-  const l = document.createElement('link');
-  l.rel = 'stylesheet';
-  l.href = p.href;
-  document.head.appendChild(l);
-  const st = document.createElement('style');
-  st.textContent = `:root{--display:${p.fam};--display-fvs:${p.fvs};} .hero h1{letter-spacing:${p.ls};}` + (p.lining ? ` .stat b,.case .fig,.vnum{font-variant-numeric:lining-nums tabular-nums;}` : '');
-  document.head.appendChild(st);
-})();
-</script>
 </head>
 <body>
 <canvas id="bg-canvas" aria-hidden="true"></canvas>
