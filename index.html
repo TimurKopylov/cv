@@ -9,7 +9,7 @@
 <title>Тимур Копылов — Head of Marketing / Marketing Lead</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Unbounded:wght@800&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght,SHRP@500..800,100&family=Unbounded:wght@800&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
   color-scheme: dark;
@@ -29,7 +29,8 @@
   --plum: #3b2250;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
-  --display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Golos Text', sans-serif;
+  --display: 'Geologica', 'Golos Text', system-ui, sans-serif;
+  --display-fvs: 'SHRP' 100;
   --marquee: 'Unbounded', sans-serif;
   --body: 'Golos Text', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -380,10 +381,11 @@ main > header, main > section { scroll-margin-top: 84px; }
 }
 .hero h1 {
   font-family: var(--display);
+  font-variation-settings: var(--display-fvs);
   font-weight: 700;
-  font-size: clamp(44px, min(7vw, 10.6vh), 88px);
-  line-height: 0.98;
-  letter-spacing: -0.036em;
+  font-size: clamp(42px, min(6.6vw, 10.2vh), 84px);
+  line-height: 0.97;
+  letter-spacing: -0.03em;
   margin: 0;
 }
 .hero h1 .line {
@@ -505,6 +507,7 @@ main > header, main > section { scroll-margin-top: 84px; }
 .stat b {
   display: block;
   font-family: var(--display);
+  font-variation-settings: var(--display-fvs);
   font-weight: 700;
   font-size: clamp(24px, 2.6vw, 35px);
   line-height: 1.06;
@@ -570,17 +573,15 @@ main > header, main > section { scroll-margin-top: 84px; }
 }
 .section-head h2 {
   font-family: var(--display);
+  font-variation-settings: var(--display-fvs);
   font-weight: 700;
   font-size: clamp(30px, 4.2vw, 52px);
   line-height: 1.04;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.03em;
   margin: 0;
   text-wrap: balance;
 }
 .section-head p { margin: 0; color: var(--soft); max-width: 40ch; font-size: 15.5px; }
-/* «Как я работаю»: заголовок заметно крупнее пунктов, пункты компактнее */
-#h-approach { font-size: clamp(44px, 7vw, 84px); line-height: 0.96; }
-@media (max-width: 640px) { #h-approach { font-size: clamp(36px, 10vw, 52px); } }
 
 /* Reveal helper (starts subtly visible so nothing ever stays blank) */
 .reveal {
@@ -1358,6 +1359,29 @@ main > header, main > section { scroll-margin-top: 84px; }
   .pd-foot { margin-top: 3.4mm; padding-top: 1.8mm; border-top: 1px solid #d8d1db; display: flex; justify-content: space-between; gap: 4mm; font-size: 7.4pt; color: #6d6471; }
 }
 </style>
+<script>
+/* Temporary live display-font preview via ?font=geologica|sofia|manrope|playfair|madefor */
+(() => {
+  const q = new URLSearchParams(location.search).get('font');
+  if (!q) return;
+  const presets = {
+    geologica: { href: 'https://fonts.googleapis.com/css2?family=Geologica:wght,SHRP@500..800,100&display=swap', fam: "'Geologica', 'Golos Text', sans-serif", fvs: "'SHRP' 100", ls: '-0.03em' },
+    sofia:     { href: 'https://fonts.googleapis.com/css2?family=Sofia+Sans+Semi+Condensed:wght@600;700;800&display=swap', fam: "'Sofia Sans Semi Condensed', 'Golos Text', sans-serif", fvs: 'normal', ls: '-0.02em' },
+    manrope:   { href: 'https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap', fam: "'Manrope', 'Golos Text', sans-serif", fvs: 'normal', ls: '-0.035em' },
+    playfair:  { href: 'https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&display=swap', fam: "'Playfair Display', Georgia, serif", fvs: 'normal', ls: '-0.022em', lining: true },
+    madefor:   { href: 'https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700;800&display=swap', fam: "'Wix Madefor Display', 'Golos Text', sans-serif", fvs: 'normal', ls: '-0.03em' },
+  };
+  const p = presets[q.toLowerCase()];
+  if (!p) return;
+  const l = document.createElement('link');
+  l.rel = 'stylesheet';
+  l.href = p.href;
+  document.head.appendChild(l);
+  const st = document.createElement('style');
+  st.textContent = `:root{--display:${p.fam};--display-fvs:${p.fvs};} .hero h1{letter-spacing:${p.ls};}` + (p.lining ? ` .stat b,.case .fig,.vnum{font-variant-numeric:lining-nums tabular-nums;}` : '');
+  document.head.appendChild(st);
+})();
+</script>
 </head>
 <body>
 <canvas id="bg-canvas" aria-hidden="true"></canvas>
@@ -2508,7 +2532,7 @@ main > header, main > section { scroll-margin-top: 84px; }
     const cs = getComputedStyle(h1);
     const fontSize = parseFloat(cs.fontSize) || 72;
     const fontWeight = cs.fontWeight || '800';
-    const fontFamily = cs.fontFamily || "-apple-system, 'SF Pro Display', 'Inter', sans-serif";
+    const fontFamily = cs.fontFamily || "'Geologica', 'Golos Text', sans-serif";
     const lsRaw = cs.letterSpacing;
     const letterSpacing = (lsRaw && lsRaw !== 'normal') ? parseFloat(lsRaw) : 0;
 
