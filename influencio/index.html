@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" sizes="256x256" href="https://timurkopylov.github.io/cv/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:ital,wght@0,400;0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
 <style>
 :root {
   --paper: #f4f1ea;
@@ -39,7 +39,6 @@
 
   --serif: 'Spectral', Georgia, 'Times New Roman', serif;
   --sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
-  --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -92,10 +91,10 @@ a:focus-visible, button:focus-visible {
 }
 .masthead-inner::-webkit-scrollbar { display: none; }
 .doc-id {
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   color: var(--ink);
   text-decoration: none;
   white-space: nowrap;
@@ -115,11 +114,12 @@ a:focus-visible, button:focus-visible {
 }
 .nav a:hover { color: var(--accent); }
 .nav .nav-contact {
-  font-family: var(--mono);
-  font-size: 12px;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
   color: var(--ink);
   border: 1px solid var(--rule-strong);
-  padding: 5px 11px;
+  padding: 5px 12px;
   border-radius: 3px;
 }
 .nav .nav-contact:hover {
@@ -130,20 +130,22 @@ a:focus-visible, button:focus-visible {
 
 /* Hero */
 .hero {
-  padding: 72px 0 64px;
+  padding-top: 72px;
+  padding-bottom: 64px;
 }
 .doc-meta-row {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 10px 24px;
-  padding-bottom: 20px;
+  padding-bottom: 18px;
   margin-bottom: 34px;
   border-bottom: 1px solid var(--ink);
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 12px;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
   color: var(--ink-soft);
 }
 .doc-meta-row strong { color: var(--ink); font-weight: 500; }
@@ -183,12 +185,12 @@ h1 em {
 .ledger-cell:first-child { padding-left: 0; }
 .ledger-cell:last-child { border-right: 0; padding-right: 0; }
 .ledger-num {
-  font-family: var(--mono);
-  font-size: clamp(24px, 3vw, 33px);
+  font-family: var(--serif);
+  font-size: clamp(28px, 3.3vw, 38px);
   font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  font-variant-numeric: lining-nums tabular-nums;
   margin-bottom: 10px;
 }
 .ledger-num.ok { color: var(--ok); }
@@ -213,10 +215,12 @@ section {
   margin-bottom: 36px;
 }
 .sec-index {
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 12px;
-  letter-spacing: 0.06em;
+  font-weight: 600;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
   color: var(--accent);
 }
 h2 {
@@ -233,7 +237,8 @@ h2 {
   max-width: 760px;
 }
 .sub-title {
-  font-family: var(--mono);
+  font-family: var(--sans);
+  font-weight: 500;
   font-size: 12px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -260,7 +265,8 @@ h2 {
   align-items: start;
 }
 .market-note-tag {
-  font-family: var(--mono);
+  font-family: var(--sans);
+  font-weight: 500;
   font-size: 11.5px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -296,7 +302,7 @@ h2 {
 .matrix-table th:last-child, .matrix-table td:last-child { border-right: 0; }
 .matrix-table tr:last-child td { border-bottom: 0; }
 .matrix-table th {
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 11px;
   font-weight: 500;
   text-transform: uppercase;
@@ -319,7 +325,8 @@ h2 {
 .fmt-sub strong { color: var(--ink); font-weight: 600; }
 .status-label {
   display: inline-block;
-  font-family: var(--mono);
+  font-family: var(--sans);
+  font-weight: 500;
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -367,7 +374,8 @@ h2 {
   gap: 10px;
 }
 .brief-kicker {
-  font-family: var(--mono);
+  font-family: var(--sans);
+  font-weight: 500;
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -389,7 +397,7 @@ h2 {
   margin-top: auto;
   padding-top: 12px;
   border-top: 1px solid var(--rule);
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 12px;
   line-height: 1.48;
   color: var(--ok);
@@ -421,14 +429,15 @@ h2 {
   gap: 10px;
 }
 .ref-tag {
-  font-family: var(--mono);
+  font-family: var(--sans);
+  font-weight: 500;
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--ink-muted);
 }
 .ref-open {
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -446,7 +455,7 @@ h2 {
   line-height: 1.2;
 }
 .ref-stats {
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 13.5px;
   color: var(--ok);
   font-variant-numeric: tabular-nums;
@@ -460,7 +469,7 @@ h2 {
   margin-top: auto;
   padding-top: 11px;
   border-top: 1px solid var(--rule);
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 11.5px;
   color: var(--ink-muted);
 }
@@ -479,7 +488,8 @@ h2 {
   padding: 26px;
 }
 .archive-summary-kicker {
-  font-family: var(--mono);
+  font-family: var(--sans);
+  font-weight: 500;
   font-size: 11.5px;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -487,12 +497,12 @@ h2 {
   margin-bottom: 12px;
 }
 .archive-big {
-  font-family: var(--mono);
-  font-size: clamp(30px, 4vw, 44px);
+  font-family: var(--serif);
+  font-size: clamp(34px, 4.4vw, 48px);
   font-weight: 500;
-  line-height: 1.08;
-  letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  font-variant-numeric: lining-nums tabular-nums;
   margin-bottom: 12px;
 }
 .archive-summary p {
@@ -522,7 +532,7 @@ h2 {
   border-bottom: 1px solid var(--rule);
 }
 .data-table th {
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 11px;
   font-weight: 500;
   text-transform: uppercase;
@@ -532,7 +542,7 @@ h2 {
 }
 .data-table td.num, .data-table th.num {
   text-align: right;
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -567,13 +577,13 @@ h2 {
   line-height: 1.2;
 }
 .ch-row-sub {
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 11.5px;
   color: var(--ink-muted);
   margin-top: 5px;
 }
 .ch-row-nums {
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 14px;
   line-height: 1.5;
   font-variant-numeric: tabular-nums;
@@ -594,7 +604,7 @@ h2 {
   line-height: 1.5;
 }
 .ch-row-link {
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -622,7 +632,7 @@ h2 {
   color: var(--ink-soft);
 }
 .singles-bar .mono-vals {
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 13px;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
@@ -662,11 +672,12 @@ h2 {
   flex-shrink: 0;
 }
 .sf-metric-val {
-  font-family: var(--mono);
-  font-size: 26px;
+  font-family: var(--serif);
+  font-size: 31px;
   font-weight: 500;
   color: var(--ok);
-  line-height: 1.1;
+  line-height: 1.08;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 .sf-metric-lbl {
   font-size: 12.5px;
@@ -697,13 +708,13 @@ h2 {
   gap: 8px;
 }
 .sf-ch-views {
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 14px;
   color: var(--ok);
   font-variant-numeric: tabular-nums;
 }
 .sf-ch-meta {
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 12px;
   color: var(--ink-muted);
 }
@@ -728,7 +739,7 @@ h2 {
   color: var(--ink-soft);
 }
 .text-link-btn {
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 12.5px;
   text-decoration: none;
   padding: 9px 14px;
@@ -775,7 +786,7 @@ h2 {
   padding: 13px 16px;
   border-bottom: 1px solid var(--dark-rule);
   background: var(--dark-surface);
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 12.5px;
 }
 .video-header .vh-rev {
@@ -834,11 +845,11 @@ h2 {
   box-shadow: inset 3px 0 0 #e2785f;
 }
 .vi-rev {
-  font-family: var(--mono);
-  font-size: 17px;
+  font-family: var(--serif);
+  font-size: 20px;
   font-weight: 500;
   color: var(--dark-green);
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 .vi-views {
   font-size: 13px;
@@ -846,7 +857,7 @@ h2 {
   margin-top: 3px;
 }
 .vi-idx {
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 11px;
   color: var(--dark-muted);
   text-transform: uppercase;
@@ -899,7 +910,7 @@ h2 {
   align-items: baseline;
 }
 .pnl-fact-k {
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 14.5px;
   font-weight: 500;
   color: var(--dark-green);
@@ -934,13 +945,13 @@ h2 {
   color: #f5f5f5;
 }
 .tg-sub {
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 11px;
   color: #7d93a8;
   margin-top: 2px;
 }
 .tg-toggle {
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -976,7 +987,7 @@ h2 {
   max-width: 96%;
 }
 .tg-msg-head {
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 12px;
   font-weight: 600;
   color: #76b9f0;
@@ -994,8 +1005,8 @@ h2 {
   border-top: 1px dashed rgba(255, 255, 255, 0.12);
   margin: 9px 0;
 }
-.tg-rev { color: #63d8a3; font-family: var(--mono); font-weight: 500; }
-.tg-num { font-family: var(--mono); color: #dce6f0; font-variant-numeric: tabular-nums; }
+.tg-rev { color: #63d8a3; font-family: var(--sans); font-weight: 500; }
+.tg-num { font-family: var(--sans); color: #dce6f0; font-variant-numeric: tabular-nums; }
 .redacted {
   display: inline-block;
   filter: blur(5.5px);
@@ -1011,7 +1022,7 @@ h2 {
   background: #17212b;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   padding: 9px 16px;
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 11px;
   color: #7d93a8;
   display: flex;
@@ -1036,7 +1047,8 @@ h2 {
   gap: 10px;
 }
 .case-cat {
-  font-family: var(--mono);
+  font-family: var(--sans);
+  font-weight: 500;
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -1044,12 +1056,12 @@ h2 {
 }
 .case-cat.accent { color: var(--accent); }
 .case-metric {
-  font-family: var(--mono);
-  font-size: 23px;
+  font-family: var(--serif);
+  font-size: 27px;
   font-weight: 500;
-  line-height: 1.16;
+  line-height: 1.12;
   color: var(--ok);
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 .case-title {
   font-family: var(--serif);
@@ -1066,7 +1078,7 @@ h2 {
   margin-top: auto;
   padding-top: 12px;
   border-top: 1px solid var(--rule);
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 11.5px;
   color: var(--ink-muted);
 }
@@ -1080,7 +1092,8 @@ h2 {
   padding: 11px 18px;
   border-bottom: 1px solid var(--rule);
   background: var(--paper-dim);
-  font-family: var(--mono);
+  font-family: var(--sans);
+  font-weight: 500;
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -1099,7 +1112,7 @@ h2 {
 }
 .extra-col:last-child { border-right: 0; }
 .extra-col-val {
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 15.5px;
   font-weight: 500;
   margin-bottom: 5px;
@@ -1127,7 +1140,8 @@ h2 {
   border-left: 1px solid var(--rule);
 }
 .col-num {
-  font-family: var(--mono);
+  font-family: var(--sans);
+  font-weight: 500;
   font-size: 11.5px;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -1165,7 +1179,8 @@ h2 {
   border-bottom: 1px solid rgba(244, 241, 234, 0.16);
 }
 .closing-kicker {
-  font-family: var(--mono);
+  font-family: var(--sans);
+  font-weight: 500;
   font-size: 11.5px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -1198,7 +1213,7 @@ h2 {
   align-items: baseline;
 }
 .cq-num {
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 12px;
   color: #e2785f;
 }
@@ -1222,7 +1237,7 @@ h2 {
   padding-top: 24px;
 }
 .closing-note {
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 12px;
   color: var(--dark-muted);
 }
@@ -1232,7 +1247,8 @@ h2 {
   gap: 12px;
 }
 .btn-solid {
-  font-family: var(--mono);
+  font-family: var(--sans);
+  font-weight: 500;
   font-size: 13px;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -1245,7 +1261,8 @@ h2 {
 }
 .btn-solid:hover { opacity: 0.88; }
 .btn-outline {
-  font-family: var(--mono);
+  font-family: var(--sans);
+  font-weight: 500;
   font-size: 13px;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -1260,7 +1277,7 @@ h2 {
 
 footer {
   padding: 28px 0 44px;
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 12px;
   color: var(--ink-muted);
   display: flex;
@@ -1283,7 +1300,7 @@ footer {
 }
 @media (max-width: 600px) {
   .wrap { padding: 0 18px; }
-  .hero { padding: 48px 0 44px; }
+  .hero { padding-top: 48px; padding-bottom: 44px; }
   section { padding: 54px 0; }
   .ledger { grid-template-columns: 1fr; }
   .ledger-cell { border-right: 0; padding-left: 0; padding-right: 0; }
@@ -1298,7 +1315,7 @@ footer {
 
 <header class="masthead">
   <div class="wrap masthead-inner">
-    <a href="#top" class="doc-id">Тимур Копылов / Бриф после созвона</a>
+    <a href="#top" class="doc-id">Тимур Копылов · Бриф после созвона</a>
     <nav class="nav" aria-label="Разделы документа">
       <a href="#formats">Форматы и риски</a>
       <a href="#channels">Сетка и ученики</a>
@@ -1349,7 +1366,7 @@ footer {
   <section id="formats">
     <div class="wrap">
       <div class="sec-grid-head">
-        <div class="sec-index">01 / Карта поля</div>
+        <div class="sec-index">01 · Карта поля</div>
         <div>
           <h2>Какие бывают медиасетки: от&nbsp;нарезок до&nbsp;оригинальных AI-форматов</h2>
           <p class="sec-lead">
@@ -1565,7 +1582,7 @@ footer {
   <section id="channels">
     <div class="wrap">
       <div class="sec-grid-head">
-        <div class="sec-index">02 / Фактура</div>
+        <div class="sec-index">02 · Фактура</div>
         <div>
           <h2>Сводка нашей сетки и&nbsp;открытые каналы учеников</h2>
           <p class="sec-lead">
@@ -1754,7 +1771,7 @@ footer {
   <section id="automation" class="dark-band">
     <div class="wrap">
       <div class="sec-grid-head">
-        <div class="sec-index">03 / Автоматизация</div>
+        <div class="sec-index">03 · Автоматизация</div>
         <div>
           <h2>Полностью автоматизированные (софтовые) каналы</h2>
           <p class="sec-lead">
@@ -1824,7 +1841,7 @@ footer {
       <!-- P&L BOT SHOWCASE -->
       <div id="pnl-bot" class="pnl-layout">
         <div class="pnl-copy">
-          <div class="sec-index">04 / Операционный контроль</div>
+          <div class="sec-index">04 · Операционный контроль</div>
           <h3>Ежедневный P&amp;L-бот в&nbsp;Telegram</h3>
           <p>
             Когда в&nbsp;работе не&nbsp;один канал, а&nbsp;сетка, главный враг маржи — хаос в&nbsp;таблицах и&nbsp;запоздалая реакция на&nbsp;убыточные тесты. Мы автоматизировали управленку через Telegram-бота: каждый вечер он присылает сводку по&nbsp;выручке на&nbsp;канал, числу публикаций, охвату за&nbsp;последние 48&nbsp;часов (главный пульс алгоритма YouTube) и&nbsp;точным расходам на&nbsp;монтаж. Справа — реальный формат ленты (названия каналов скрыты блюром).
@@ -1929,7 +1946,7 @@ footer {
   <section id="cases">
     <div class="wrap">
       <div class="sec-grid-head">
-        <div class="sec-index">05 / Воспроизводимость</div>
+        <div class="sec-index">05 · Воспроизводимость</div>
         <div>
           <h2>Юнит-экономика на&nbsp;кейсах сопровождения и&nbsp;ориентиры пилота</h2>
           <p class="sec-lead">
@@ -2050,7 +2067,7 @@ footer {
   <section id="influencio">
     <div class="wrap">
       <div class="sec-grid-head">
-        <div class="sec-index">06 / Под Influencio</div>
+        <div class="sec-index">06 · Под Influencio</div>
         <div>
           <h2>Как&nbsp;это ложится на&nbsp;вашу модель и&nbsp;инфраструктуру</h2>
           <p class="sec-lead">
